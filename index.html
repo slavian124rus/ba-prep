@@ -328,16 +328,19 @@ const ICON = {
 const NAV = [['home','Сегодня','home'],['plan','План','plan'],['bank','Вопросы','bank'],['interview','Интервью','iv'],['settings','Ещё','more']];
 
 /* ---------- AI ---------- */
+// PlusVibe gateway sometimes repeats the whole streamed answer several times, so streaming is off by default.
+const USE_STREAM = false;
+function dedupeRepeat(t){ t = String(t||''); const n = t.length; for(let k=6;k>=2;k--){ if(n%k===0){ const part=t.slice(0,n/k); if(part.length>0 && part.repeat(k)===t) return part; } } return t; }
 async function ai(messages, {onText, signal, maxTokens=3000, temperature=0.7}={}){
   const cfg = S.ai;
   if(!cfg.apiKey) throw new Error('Не указан ключ API. Откройте «Ещё» → «ИИ» и вставьте ключ.');
   const url = cfg.baseUrl.replace(/\/+$/,'') + '/chat/completions';
   const res = await fetch(url, { method:'POST', signal, headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.apiKey},
-    body: JSON.stringify({ model: cfg.model, messages, temperature, max_tokens: maxTokens, stream: !!onText }) });
+    body: JSON.stringify({ model: cfg.model, messages, temperature, max_tokens: maxTokens, stream: USE_STREAM && !!onText }) });
   if(!res.ok){ let t=''; try{ t=await res.text(); }catch(e){} throw new Error(`Сервер ИИ ответил ошибкой ${res.status}. ${t.slice(0,200)}`); }
   const ct = res.headers.get('content-type')||'';
-  if(!onText || !res.body || ct.includes('application/json')){
-    const j = await res.json(); const text = j.choices?.[0]?.message?.content || ''; onText && onText(text, false); return text;
+  if(!USE_STREAM || !onText || !res.body || ct.includes('application/json')){
+    const j = await res.json(); const text = dedupeRepeat(j.choices?.[0]?.message?.content || ''); onText && onText(text, false); return text;
   }
   const reader = res.body.getReader(); const dec = new TextDecoder(); let buf='', text='', thinking=false;
   for(;;){
@@ -352,7 +355,7 @@ async function ai(messages, {onText, signal, maxTokens=3000, temperature=0.7}={}
       }catch(e){}
     }
   }
-  return text;
+  return dedupeRepeat(text);
 }
 function parseJSON(t){ t = String(t).replace(/```json|```/g,''); const a=t.indexOf('{'), b=t.lastIndexOf('}'); if(a<0||b<0) throw new Error('no json'); return JSON.parse(t.slice(a,b+1)); }
 const typingHTML = (label='ИИ думает') => `<span class="row small muted"><span class="typing"><i></i><i></i><i></i></span>${label}</span>`;
