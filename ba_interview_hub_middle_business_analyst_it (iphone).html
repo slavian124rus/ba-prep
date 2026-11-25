@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="ru" class="h-full">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BA Prep">
+  <meta name="theme-color" content="#020617">
+  <title>BA Interview Hub | Подготовка к Middle Business Analyst в IT</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Marked.js for Markdown in AI Chat -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.1/marked.min.js"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <script>
+    if (!window.tailwind) document.documentElement.classList.add('hub-no-tailwind');
+    else tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+              950: '#2e1065',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    code, pre {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    
+    /* iOS Safe Area Support */
+    header {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    footer {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom, 1rem));
+    }
+
+    /* Keep navigation and settings usable if the Tailwind CDN is unavailable. */
+    .hub-no-tailwind body { margin: 0; background: #020617; color: #f1f5f9; }
+    .hub-no-tailwind .hidden { display: none; }
+    .hub-no-tailwind body > header { position: sticky; top: 0; z-index: 40; padding: 8px; background: #111b2f; }
+    .hub-no-tailwind .hub-mobile-nav { display: flex; gap: 6px; overflow-x: auto; padding-top: 6px; }
+    .hub-no-tailwind .hub-header-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .hub-no-tailwind .hub-mobile-nav button, .hub-no-tailwind #open-settings-btn {
+      flex: none; min-height: 36px; border: 1px solid #354565; border-radius: 8px;
+      padding: 6px 8px; color: inherit; background: #18243b;
+    }
+    .hub-no-tailwind .hub-mobile-nav button[aria-current="page"] { background: #283765; border-color: #c7ceff; }
+    .hub-no-tailwind #open-settings-btn svg { display: block; width: 20px; height: 20px; }
+    .hub-no-tailwind main { padding: 12px; }
+    .hub-no-tailwind footer { padding: 12px; }
+    .hub-no-tailwind button:not([disabled]) { cursor: pointer; }
+    .hub-no-tailwind #settings-modal:not(.hidden) {
+      position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+      padding: 16px; overflow: auto; background: #020617d9;
+    }
+    .hub-no-tailwind #settings-modal > div { width: min(100%, 540px); padding: 16px; border-radius: 16px; background: #111b2f; }
+    .hub-no-tailwind #settings-modal input { display: block; box-sizing: border-box; width: 100%; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.7);
+    }
+    /* 3D Flip Card */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-preserve-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .prose pre {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+    }
+    .prose code {
+      background-color: rgba(139, 92, 246, 0.15);
+      color: #c4b5fd;
+      padding: 0.15rem 0.35rem;
+      border-radius: 0.25rem;
+      font-size: 0.875em;
+    }
+    .prose ul {
+      list-style-type: disc;
+      padding-left: 1.25rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .prose ol {
+      list-style-type: decimal;
+      padding-left: 1.25rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .prose strong {
+      color: #f1f5f9;
+      font-weight: 600;
+    }
+    .pulse-dot {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+  </style>
+  <link rel="stylesheet" href="sveta/module.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+  <noscript>
+    <div style="background: linear-gradient(135deg, #be123c, #9f1239); color: #ffffff; padding: 14px 18px; text-align: center; font-size: 14px; font-weight: 600; font-family: system-ui, -apple-system, sans-serif; border-bottom: 2px solid #fda4af; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 9999; position: sticky; top: 0;">
+      ⚠️ Вы открыли файл во встроенном предпросмотре Telegram, где отключен JavaScript.<br>
+      👉 Нажмите кнопку «Поделиться» (квадратик со стрелкой внизу справа ➔ [↑]) и откройте страницу в <b>Safari</b> или <b>Chrome</b>!
+    </div>
+  </noscript>
+
+  <!-- TOP HEADER & NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="hub-header-row flex items-center justify-between h-16">
+        
+        <!-- Logo / Title -->
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center shadow-md shadow-brand-500/20 text-white font-black text-xl">
+            BA
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="font-bold text-lg text-white tracking-tight">BA Interview Hub</span>
+              <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/30">Middle IT</span>
+            </div>
+            <p class="text-xs text-slate-400 hidden sm:block">Интерактивный тренажёр и ИИ-коуч для бизнес-аналитика</p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Tabs -->
+        <nav class="hidden lg:flex space-x-1 lg:space-x-2">
+          <button id="nav-chat-btn" class="nav-tab active px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 flex items-center space-x-2 text-white bg-brand-600/30 border border-brand-500/40 text-brand-200">
+            <span>🤖 ИИ Коуч</span>
+          </button>
+          <button id="nav-kb-btn" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 flex items-center space-x-2 text-slate-300 hover:text-white hover:bg-slate-800">
+            <span>📚 База вопросов</span>
+          </button>
+          <button id="nav-cases-btn" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 flex items-center space-x-2 text-slate-300 hover:text-white hover:bg-slate-800">
+            <span>🎯 Бизнес-кейсы</span>
+          </button>
+          <button id="nav-legend-btn" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800">Моя легенда</button>
+          <button id="nav-train-btn" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 flex items-center space-x-2 text-slate-300 hover:text-white hover:bg-slate-800">
+            <span>🧠 Тесты & Карточки</span>
+          </button>
+          <button id="nav-cheats-btn" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 flex items-center space-x-2 text-slate-300 hover:text-white hover:bg-slate-800">
+            <span>📑 Шпаргалки</span>
+          </button>
+        </nav>
+
+        <!-- Right Quick Actions -->
+        <div class="flex items-center space-x-3">
+          <div class="hidden sm:flex items-center space-x-2 px-2.5 py-1 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+            <span class="text-slate-300 font-medium" id="header-model-badge">DeepSeek v4 Flash</span>
+          </div>
+          
+          <button id="open-settings-btn" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition border border-slate-700" title="Настройки API">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Mobile Sub-navigation Bar -->
+      <div class="hub-mobile-nav flex lg:hidden overflow-x-auto py-2 space-x-1 border-t border-slate-800/60 no-scrollbar">
+        <button id="mob-nav-legend" class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap text-slate-300 hover:bg-slate-800">Моя легенда</button>
+        <button id="mob-nav-chat" class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-brand-600/30 text-brand-200 border border-brand-500/30">🤖 ИИ Коуч</button>
+        <button id="mob-nav-kb" class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap text-slate-300 hover:bg-slate-800">📚 Вопросы</button>
+        <button id="mob-nav-cases" class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap text-slate-300 hover:bg-slate-800">🎯 Кейсы</button>
+        <button id="mob-nav-train" class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap text-slate-300 hover:bg-slate-800">🧠 Тренажёр</button>
+        <button id="mob-nav-cheats" class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap text-slate-300 hover:bg-slate-800">📑 Шпаргалки</button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col">
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: AI COACH & INTERVIEW SIMULATOR     -->
+    <!-- ========================================== -->
+    <section id="view-chat" class="flex-1 flex flex-col gap-4">
+      
+      <!-- Top banner / Mode Selector -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2">
+              <span>ИИ-Тренажёр Собеседований</span>
+              <span class="text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-mono">Безлимит</span>
+            </h1>
+            <p class="text-slate-400 text-sm mt-1">
+              Персональный наставник уровня Senior / Lead BA. Проведет реалистичное мок-интервью, разберет ошибки и научит отвечать на 10/10.
+            </p>
+          </div>
+
+          <!-- Mode Pills -->
+          <div class="flex flex-wrap gap-2" id="ai-mode-container">
+            <button data-mode="interviewer" class="ai-mode-btn active px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-brand-600 text-white border border-brand-400 shadow-md shadow-brand-600/30 flex items-center gap-1.5">
+              <span>🎙️ Мок-интервью</span>
+            </button>
+            <button data-mode="tutor" class="ai-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 flex items-center gap-1.5">
+              <span>💡 Ментор / Теория</span>
+            </button>
+            <button data-mode="reviewer" class="ai-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 flex items-center gap-1.5">
+              <span>📝 Ревью артефактов</span>
+            </button>
+            <button data-mode="cases" class="ai-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 flex items-center gap-1.5">
+              <span>🧩 Симулятор кейсов</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode description banner -->
+        <div id="mode-hint-box" class="mt-3 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 text-xs text-slate-400 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-brand-400 font-bold" id="mode-hint-title">Режим: Мок-интервью</span>
+            <span id="mode-hint-text">— ИИ задает вопросы по одному, внимательно слушает ответ, указывает на нехватку Middle-нюансов и подсказывает идеальную формулировку.</span>
+          </div>
+          <button id="clear-chat-btn" class="text-slate-400 hover:text-rose-400 transition text-xs flex items-center gap-1 ml-2">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+            <span class="hidden sm:inline">Очистить</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat Dialogue Container -->
+      <div class="flex-1 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col overflow-hidden min-h-[500px] shadow-xl">
+        
+        <!-- Messages Scroll Area -->
+        <div id="chat-messages" class="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4">
+          <!-- Initial Welcome Message from AI -->
+          <div class="flex items-start gap-3 text-slate-200">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white text-sm font-bold flex-shrink-0 shadow-md">
+              AI
+            </div>
+            <div class="bg-slate-800/90 border border-slate-700/80 rounded-2xl rounded-tl-none p-4 max-w-2xl shadow-sm prose prose-invert">
+              <p class="font-semibold text-brand-300 mb-1">Привет! Рад помочь подготовиться к собеседованию на Middle BA 🚀</p>
+              <p class="text-sm text-slate-300">
+                Я могу провести с тобой полноценное <strong>мок-интервью</strong> (по хард-скиллам, интеграциям, BPMN или кейсам), разобрать сложные темы или оценить твои артефакты (User Story, критерии приемки, use case).
+              </p>
+              <p class="text-sm text-slate-300 mt-2">
+                С чего начнем тренировку? Выбери один из быстрых стартов ниже или напиши свой вопрос:
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Prompts Ribbon (Pills) -->
+        <div class="px-4 py-2 bg-slate-950/40 border-t border-slate-800/60 overflow-x-auto no-scrollbar flex items-center gap-2">
+          <span class="text-[11px] uppercase tracking-wider text-slate-500 font-bold whitespace-nowrap">Быстрый старт:</span>
+          <button class="quick-prompt-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300 hover:text-white transition whitespace-nowrap">
+            🎯 Начни мок-интервью по интеграциям (REST/SOAP/Kafka)
+          </button>
+          <button class="quick-prompt-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300 hover:text-white transition whitespace-nowrap">
+            💡 Объясни разницу между REST и SOAP простыми словами
+          </button>
+          <button class="quick-prompt-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300 hover:text-white transition whitespace-nowrap">
+            🤝 Задай сложный вопрос про конфликт стейкхолдеров
+          </button>
+          <button class="quick-prompt-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300 hover:text-white transition whitespace-nowrap">
+            📝 Проверь мою User Story по критериям INVEST
+          </button>
+          <button class="quick-prompt-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300 hover:text-white transition whitespace-nowrap">
+            🧩 Дай кейс на проектирование фичи в E-commerce
+          </button>
+        </div>
+
+        <!-- Input Area -->
+        <div class="p-3 sm:p-4 bg-slate-900 border-t border-slate-800">
+          <form id="chat-form" class="flex flex-col sm:flex-row gap-2">
+            <div class="flex-1 relative">
+              <textarea 
+                id="chat-input" 
+                rows="2" 
+                placeholder="Введи свой ответ или вопрос (например: «Я считаю, что REST идемпотентен, потому что...»)..." 
+                class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-none leading-relaxed"
+              ></textarea>
+              <div class="absolute right-3 bottom-2.5 flex items-center gap-1.5 text-slate-500 text-xs">
+                <span class="hidden sm:inline">Enter для отправки</span>
+              </div>
+            </div>
+            
+            <div class="flex sm:flex-col justify-end gap-2">
+              <button 
+                type="submit" 
+                id="send-message-btn"
+                class="flex-1 sm:flex-none px-5 py-2.5 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-medium text-sm rounded-xl shadow-lg shadow-brand-600/30 transition flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <span>Отправить</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </button>
+              <button 
+                type="button" 
+                id="export-chat-btn"
+                title="Скопировать весь диалог"
+                class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl text-xs font-medium border border-slate-700 flex items-center justify-center gap-1 transition"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                <span class="sm:hidden">Копия</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: KNOWLEDGE BASE (30+ QUESTIONS)     -->
+    <!-- ========================================== -->
+    <section id="view-legend" class="hidden"><div id="legend-view"></div></section>
+
+    <section id="view-kb" class="hidden flex-1 flex flex-col gap-6">
+      
+      <!-- Header & Search Filters -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+              <span>База вопросов на Middle Business Analyst</span>
+              <span class="text-xs bg-brand-500/20 text-brand-300 border border-brand-500/30 px-2 py-0.5 rounded-full font-mono" id="questions-counter">30+ вопросов</span>
+            </h2>
+            <p class="text-slate-400 text-sm mt-1">
+              Реальные вопросы с IT-собеседований с подробными эталонными ответами, критериями оценки и подсказками, как выделиться на фоне других кандидатов.
+            </p>
+          </div>
+
+          <!-- Search Input -->
+          <div class="w-full md:w-72 relative">
+            <input 
+              type="text" 
+              id="kb-search-input" 
+              placeholder="Поиск по темам, REST, BPMN, INVEST..." 
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+            <svg class="w-4 h-4 text-slate-500 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Status Filter: Active vs Archived -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-4 border-t border-slate-800/80">
+          <div class="flex flex-wrap gap-2" id="kb-status-filters">
+            <button data-status="active" class="kb-status-btn active px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white border border-brand-400 shadow-sm flex items-center gap-1.5">
+              <span>🎯 В работе</span>
+              <span id="kb-count-active" class="px-1.5 py-0.2 rounded-full bg-brand-900 text-[10px]">0</span>
+            </button>
+            <button data-status="archived" class="kb-status-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 flex items-center gap-1.5">
+              <span>📦 В архиве (разобранные)</span>
+              <span id="kb-count-archived" class="px-1.5 py-0.2 rounded-full bg-slate-700 text-[10px]">0</span>
+            </button>
+            <button data-status="all" class="kb-status-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 flex items-center gap-1.5">
+              <span>Все вопросы</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span id="kb-progress-label">Изучено: 0 / 12 (0%)</span>
+            <div class="w-24 sm:w-32 h-2 rounded-full bg-slate-800 overflow-hidden border border-slate-700">
+              <div id="kb-progress-bar" class="h-full bg-gradient-to-r from-brand-500 to-emerald-400 duration-300 transition-all" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-800/60" id="kb-category-filters">
+          <button data-cat="all" class="kb-cat-btn active px-3 py-1 rounded-lg text-xs font-semibold bg-brand-600 text-white border border-brand-400">Все категории</button>
+          <button data-cat="reqs" class="kb-cat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">Управление требованиями</button>
+          <button data-cat="integrations" class="kb-cat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">Интеграции & API</button>
+          <button data-cat="modeling" class="kb-cat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">BPMN & UML</button>
+          <button data-cat="sql" class="kb-cat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">Базы данных & SQL</button>
+          <button data-cat="agile" class="kb-cat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">Agile & Scrum</button>
+          <button data-cat="stakeholders" class="kb-cat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">Стейкхолдеры & STAR</button>
+        </div>
+      </div>
+
+      <!-- Question Cards List Container -->
+      <div id="kb-questions-list" class="space-y-4">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: CASE STUDIES                       -->
+    <!-- ========================================== -->
+    <section id="view-cases" class="hidden flex-1 flex flex-col gap-6">
+      
+      <!-- Header -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+              <span>Практические кейсы с реальных собеседований</span>
+              <span class="text-xs bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full font-mono">Case Study</span>
+            </h2>
+            <p class="text-slate-400 text-sm mt-1">
+              На собеседовании Middle BA всегда дают бизнес-ситуацию. Разобранные кейсы можно отправлять в архив кнопкой «Готово».
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span id="cases-progress-label">Разобрано: 0 из 3</span>
+            <div class="w-24 sm:w-32 h-2 rounded-full bg-slate-800 overflow-hidden border border-slate-700">
+              <div id="cases-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-400 duration-300 transition-all" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cases Status Filter -->
+        <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-slate-800/80" id="cases-status-filters">
+          <button data-status="active" class="cases-status-btn active px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white border border-brand-400 shadow-sm flex items-center gap-1.5">
+            <span>🎯 В работе</span>
+            <span id="cases-count-active" class="px-1.5 py-0.2 rounded-full bg-brand-900 text-[10px]">0</span>
+          </button>
+          <button data-status="archived" class="cases-status-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 flex items-center gap-1.5">
+            <span>📦 В архиве (разобранные)</span>
+            <span id="cases-count-archived" class="px-1.5 py-0.2 rounded-full bg-slate-700 text-[10px]">0</span>
+          </button>
+          <button data-status="all" class="cases-status-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 flex items-center gap-1.5">
+            <span>Все кейсы</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cases Grid / Accordion -->
+      <div id="cases-container" class="space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 4: QUIZ & FLASHCARDS                  -->
+    <!-- ========================================== -->
+    <section id="view-train" class="hidden flex-1 flex flex-col gap-6">
+      
+      <!-- Sub-tabs Switcher: Flashcards vs Test -->
+      <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl p-3 shadow-lg">
+        <div class="flex gap-2">
+          <button id="subtab-flashcards-btn" class="px-4 py-2 rounded-xl text-sm font-semibold transition bg-brand-600 text-white shadow-md shadow-brand-600/30">
+            🃏 Флеш-карточки (Термины & Концепции)
+          </button>
+          <button id="subtab-quiz-btn" class="px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">
+            ✍️ Интерактивный тест Middle BA
+          </button>
+        </div>
+        <div class="text-xs text-slate-400 hidden sm:block">
+          Тренируй скорость воспоминания
+        </div>
+      </div>
+
+      <!-- CONTAINER A: FLASHCARDS -->
+      <div id="container-flashcards" class="flex flex-col items-center justify-center py-6 gap-6">
+        
+        <!-- Flashcard Progress & Counter -->
+        <div class="w-full max-w-xl flex items-center justify-between text-sm text-slate-400">
+          <span id="flashcard-counter">Карточка 1 из 20</span>
+          <div class="flex items-center gap-2">
+            <span class="text-emerald-400 font-semibold text-xs" id="flashcard-learned-count">Изучено: 0</span>
+            <button id="reset-flashcards-btn" class="text-xs text-slate-400 hover:text-white underline ml-2">Сбросить</button>
+          </div>
+        </div>
+
+        <!-- The 3D Flipping Card -->
+        <div class="w-full max-w-xl h-80 perspective-1000 cursor-pointer" id="active-flashcard-box">
+          <div id="flashcard-inner" class="relative w-full h-full duration-500 transform-style-preserve-3d transition-transform bg-slate-900 border border-slate-700/80 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl hover:border-brand-500/60">
+            
+            <!-- FRONT SIDE -->
+            <div id="flashcard-front" class="absolute inset-0 backface-hidden p-8 flex flex-col justify-between rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-700">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-400 px-2.5 py-1 rounded-full bg-brand-500/10 border border-brand-500/20" id="card-tag">Категория</span>
+                <span class="text-xs text-slate-500 flex items-center gap-1">Нажми, чтобы перевернуть 🔄</span>
+              </div>
+              <div class="text-center my-auto">
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-white" id="card-term">INVEST</h3>
+                <p class="text-sm text-slate-400 mt-2" id="card-subtext">Что обозначает каждая буква и зачем аналитику этот критерий?</p>
+              </div>
+              <div class="text-center text-xs text-slate-500">
+                Кликни по карточке для ответа
+              </div>
+            </div>
+
+            <!-- BACK SIDE -->
+            <div id="flashcard-back" class="absolute inset-0 backface-hidden rotate-y-180 p-8 flex flex-col justify-between rounded-3xl bg-gradient-to-br from-slate-900 via-slate-950 to-brand-950/40 border border-brand-500/40">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">Ответ</span>
+                <span class="text-xs text-slate-500">Кликни, чтобы вернуться 🔄</span>
+              </div>
+              <div class="my-auto overflow-y-auto max-h-48 text-slate-200 text-sm leading-relaxed" id="card-answer">
+                <!-- Answer goes here -->
+              </div>
+              <div class="text-center text-xs text-brand-300">
+                Понятно? Оцени свой ответ кнопками ниже 👇
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Controls: Previous, Next, Known, Repeat -->
+        <div class="flex flex-wrap items-center justify-center gap-3 w-full max-w-xl">
+          <button id="prev-card-btn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium border border-slate-700 transition">
+            ⬅️ Назад
+          </button>
+          <button id="mark-repeat-btn" class="px-5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-sm font-semibold transition">
+            ❌ Повторить позже
+          </button>
+          <button id="mark-known-btn" class="px-5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 text-sm font-semibold transition">
+            ✅ Знаю отлично
+          </button>
+          <button id="next-card-btn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium border border-slate-700 transition">
+            Вперед ➡️
+          </button>
+        </div>
+
+      </div>
+
+      <!-- CONTAINER B: QUIZ -->
+      <div id="container-quiz" class="hidden flex flex-col gap-6 max-w-3xl mx-auto w-full">
+        
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+          <!-- Quiz Top Info -->
+          <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
+            <div>
+              <span class="text-xs uppercase tracking-wider font-bold text-brand-400" id="quiz-progress-text">Вопрос 1 из 10</span>
+              <h3 class="text-lg font-bold text-white mt-1" id="quiz-question-title">Текст вопроса...</h3>
+            </div>
+            <div class="text-right">
+              <span class="text-sm font-mono text-emerald-400 font-bold" id="quiz-score-badge">Баллы: 0</span>
+            </div>
+          </div>
+
+          <!-- Options List -->
+          <div class="space-y-3" id="quiz-options-container">
+            <!-- Options injected by JS -->
+          </div>
+
+          <!-- Explanation box (after answer) -->
+          <div id="quiz-explanation-box" class="hidden mt-6 p-4 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-300">
+            <div class="font-bold text-white mb-1" id="quiz-result-title">Результат</div>
+            <p id="quiz-explanation-text" class="text-slate-400 text-xs sm:text-sm"></p>
+          </div>
+
+          <!-- Next question button -->
+          <div class="mt-6 flex justify-end">
+            <button id="quiz-next-btn" class="hidden px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm transition shadow-lg shadow-brand-600/30">
+              Следующий вопрос ➡️
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Final Score Modal / Card -->
+        <div id="quiz-final-card" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center shadow-2xl">
+          <div class="w-16 h-16 rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/40 flex items-center justify-center text-3xl mx-auto mb-4">
+            🏆
+          </div>
+          <h3 class="text-2xl font-bold text-white">Тест завершен!</h3>
+          <p class="text-slate-400 text-sm mt-1" id="quiz-final-summary">Ты ответила правильно на 8 из 10 вопросов.</p>
+          <div class="my-6 p-4 bg-slate-950 rounded-xl border border-slate-800 max-w-sm mx-auto">
+            <div class="text-3xl font-black text-brand-400" id="quiz-final-percentage">80%</div>
+            <div class="text-xs text-slate-500 mt-1" id="quiz-verdict">Уверенный Middle уровень!</div>
+          </div>
+          <button id="quiz-restart-btn" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm transition">
+            Пройти заново 🔄
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 5: CHEAT SHEETS & TEMPLATES           -->
+    <!-- ========================================== -->
+    <section id="view-cheats" class="hidden flex-1 flex flex-col gap-6">
+      
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg">
+        <h2 class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+          <span>Шпаргалки и Готовые Шаблоны для BA</span>
+          <span class="text-xs bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded-full font-mono">Cheatsheets</span>
+        </h2>
+        <p class="text-slate-400 text-sm mt-1">
+          Быстрый доступ к ключевым справочным материалам: шаблоны артефактов (User Story + Gherkin, Use Case), таблица HTTP кодов, шпаргалка по BPMN 2.0 и SQL.
+        </p>
+      </div>
+
+      <!-- Tabs inside Cheatsheet -->
+      <div class="flex flex-wrap gap-2" id="cheats-tabs">
+        <button data-cheat="us-template" class="cheat-tab-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white border border-brand-400">User Story & Gherkin</button>
+        <button data-cheat="use-case" class="cheat-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">Шаблон Use Case</button>
+        <button data-cheat="http-codes" class="cheat-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">HTTP Коды & REST</button>
+        <button data-cheat="bpmn-guide" class="cheat-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">Элементы BPMN 2.0</button>
+        <button data-cheat="sql-cheat" class="cheat-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">Шпаргалка по SQL</button>
+      </div>
+
+      <!-- Cheat Content Box -->
+      <div id="cheat-content-area" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+        <!-- Rendered dynamically -->
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- SETTINGS MODAL                             -->
+  <!-- ========================================== -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <span>⚙️ Настройки API ИИ-Агента</span>
+        </h3>
+        <button id="close-settings-btn" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">API Base URL</label>
+          <input type="text" id="setting-base-url" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-slate-200 text-xs font-mono focus:ring-2 focus:ring-brand-500 focus:outline-none" value="https://plusvibeapi.ru/v1" />
+          <p class="text-[11px] text-slate-500 mt-1">Шлюз OpenAI-совместимого API (запросы идут на /chat/completions)</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">API Ключ</label>
+          <input type="password" id="setting-api-key" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-slate-200 text-xs font-mono focus:ring-2 focus:ring-brand-500 focus:outline-none" value="sk-pv-10f1de0d0b15a9356bd0bfe8e112b98f" />
+          <p class="text-[11px] text-emerald-400 mt-1">Ключ предустановлен и сохранен локально</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Модель</label>
+          <input type="text" id="setting-model" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-slate-200 text-xs font-mono focus:ring-2 focus:ring-brand-500 focus:outline-none" value="deepseek-v4-flash-0731:free" />
+          <p class="text-[11px] text-slate-500 mt-1">Быстрая безлимитная модель DeepSeek</p>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between border-t border-slate-800">
+          <button id="test-connection-btn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium border border-slate-700 flex items-center gap-1.5 transition">
+            <span>Проверить связь</span>
+          </button>
+          <div class="flex gap-2">
+            <button id="save-settings-btn" class="px-4 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold transition">
+              Сохранить
+            </button>
+          </div>
+        </div>
+        <div id="test-connection-status" class="hidden text-xs p-2 rounded-lg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="app-toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-100 text-xs shadow-2xl flex items-center gap-2">
+    <span id="toast-icon">ℹ️</span>
+    <span id="toast-msg">Сообщение</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 border-t border-slate-900 py-4 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>Сделано с любовью для подготовки к успешному офферу на Middle Business Analyst в IT ❤️</div>
+      <div>DeepSeek v4 Flash • OpenAI Compatible API</div>
+    </div>
+  </footer>
+
+  <!-- APPLICATION JAVASCRIPT LOGIC -->
+  <script src="sveta/material.js"></script>
+<script src="sveta/module.js"></script>
+  <script>
+    // Global State & Storage Helper
+    const storage = {
+      get: (key, fallback) => {
+        try {
+          const val = localStorage.getItem(key);
+          return val ? JSON.parse(val) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      },
+      set: (key, val) => {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+    };
+
+    // Configuration
+    let config = {
+      baseUrl: storage.get('ba_api_base_url', 'https://plusvibeapi.ru/v1'),
+      apiKey: storage.get('ba_api_key', 'sk-pv-10f1de0d0b15a9356bd0bfe8e112b98f'),
+      model: storage.get('ba_model', 'deepseek-v4-flash-0731:free'),
+    };
+
+    // AI System Prompts by Mode
+    const MODE_PROMPTS = {
+      interviewer: `Ты — опытный Lead / Senior Business Analyst и нанимающий менеджер в крупной IT-компании. 
+Твоя задача — проводить реалистичное мок-собеседование с кандидатом на позицию Middle Business Analyst.
+Правила поведения:
+1. Задавай ВСЕГДА ТОЛЬКО ОДИН вопрос за раз! Не выгружай список вопросов.
+2. Когда кандидат дает ответ:
+   - Сначала кратко оцени ответ: что было отлично, а чего не хватило для крепкого уровня Middle (например, кандидат забыл про нефункциональные требования NFR, альтернативные ветки, негативные сценарии, валидацию данных, таймауты или согласование со смежными командами).
+   - Подскажи 1-2 профессиональных термина или формулировки, которые поднимут ответ на уровень Senior.
+3. Затем задавай СЛЕДУЮЩИЙ вопрос (или развивай этот же кейс дальше).
+4. Вопросы должны затрагивать: сбор и декомпозицию требований, критерии INVEST, User Story vs Use Case, интеграции (REST API, брокеры сообщений Kafka/RabbitMQ), моделирование в BPMN и UML (Sequence Diagram), реляционные базы данных и SQL, управление стейкхолдерами и конфликты.
+5. Общайся уважительно, ободряюще, профессионально на русском языке.`,
+
+      tutor: `Ты — опытный Ментор и эксперт в области бизнес- и системного анализа в IT (Middle/Senior/Lead BA).
+Твоя задача — детально, глубоко и на реальных жизненных примерах из IT-проектов объяснять сложные концепции бизнес-анализа:
+- Интеграции: REST vs SOAP, микросервисы, вебхуки, шины данных, идемпотентность, брокеры Kafka/RabbitMQ.
+- Моделирование: тонкости BPMN 2.0 (типы событий, граничные прерывающие/непрерывающие таймеры, шлюзы), UML (Sequence Diagram, Activity).
+- Требования: функциональные и NFRs (FURPS+/ISO 25010), вертикальный распил User Story, критерии приемки Given-When-Then.
+- Базы данных: реляционные vs NoSQL, нормализация, JOINs, транзакции (ACID).
+Отвечай структурированно, используй списки, жирный шрифт и понятные аналогии.`,
+
+      reviewer: `Ты — Senior BA Артефакт-Ревьюер.
+Пользователь будет присылать свои User Stories, критерии приемки (Acceptance Criteria), описания Use Case, спецификации API или бизнес-процессы.
+Твоя задача:
+1. Проверить артефакт по международным стандартам (INVEST для User Story, Given-When-Then/Gherkin для критериев приемки).
+2. Найти скрытые двусмысленности, упущенные негативные кейсы (edge cases), проблемы масштабирования и безопасности.
+3. Переписать артефакт в идеальном, образцовом виде, готовом для передачи разработчикам.`,
+
+      cases: `Ты — симулятор практических бизнес-кейсов на собеседовании Middle Business Analyst.
+Твоя задача — давать практические сценарии из реальной практики IT (финтех, ритейл, маркетплейсы, SaaS):
+Например: "Конверсия чекаута упала на 12%", "Маркетинг хочет внедрить промокоды за 2 недели", "Интеграция с внешней логистической службой часто отваливается по таймауту".
+Предлагай кандидату разобрать кейс, задавай наводящие вопросы стейкхолдеров и оценивай системность мышления кандидата.`
+    };
+
+    let currentMode = 'interviewer';
+    let chatHistory = [];
+    let isGenerating = false;
+
+    // Toast Notification helper
+    function showToast(msg, icon = 'ℹ️') {
+      const toast = document.getElementById('app-toast');
+      const toastMsg = document.getElementById('toast-msg');
+      const toastIcon = document.getElementById('toast-icon');
+      toastMsg.textContent = msg;
+      toastIcon.textContent = icon;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // Audio click effect using Web Audio API
+    function playBeep(freq = 600, duration = 0.05) {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.value = 0.05;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    // -------------------------------------------------------------
+    // NAVIGATION TABS SWITCHING
+    // -------------------------------------------------------------
+    const views = {
+      chat: document.getElementById('view-chat'),
+      kb: document.getElementById('view-kb'),
+      legend: document.getElementById('view-legend'),
+      cases: document.getElementById('view-cases'),
+      train: document.getElementById('view-train'),
+      cheats: document.getElementById('view-cheats')
+    };
+
+    const navBtns = {
+      chat: document.getElementById('nav-chat-btn'),
+      kb: document.getElementById('nav-kb-btn'),
+      legend: document.getElementById('nav-legend-btn'),
+      cases: document.getElementById('nav-cases-btn'),
+      train: document.getElementById('nav-train-btn'),
+      cheats: document.getElementById('nav-cheats-btn'),
+      // mobile
+      mobChat: document.getElementById('mob-nav-chat'),
+      mobKb: document.getElementById('mob-nav-kb'),
+      mobLegend: document.getElementById('mob-nav-legend'),
+      mobCases: document.getElementById('mob-nav-cases'),
+      mobTrain: document.getElementById('mob-nav-train'),
+      mobCheats: document.getElementById('mob-nav-cheats')
+    };
+
+    function switchView(target) {
+      Object.keys(views).forEach(v => {
+        if (v === target) {
+          views[v].classList.remove('hidden');
+        } else {
+          views[v].classList.add('hidden');
+        }
+      });
+
+      // Update Desktop Nav Styling
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        b.classList.remove('text-brand-200', 'bg-brand-600/30', 'border', 'border-brand-500/40');
+        b.classList.add('text-slate-300');
+      });
+      if (navBtns[target]) {
+        navBtns[target].classList.remove('text-slate-300');
+        navBtns[target].classList.add('text-brand-200', 'bg-brand-600/30', 'border', 'border-brand-500/40');
+      }
+
+      // Update Mobile Nav Styling
+      const mobMap = { chat: 'mobChat', legend: 'mobLegend', kb: 'mobKb', cases: 'mobCases', train: 'mobTrain', cheats: 'mobCheats' };
+      Object.keys(mobMap).forEach(k => {
+        const btn = navBtns[mobMap[k]];
+        if (btn) {
+          if (k === target) btn.setAttribute('aria-current', 'page');
+          else btn.removeAttribute('aria-current');
+          if (k === target) {
+            btn.classList.add('bg-brand-600/30', 'text-brand-200', 'border', 'border-brand-500/30');
+            btn.classList.remove('text-slate-300');
+          } else {
+            btn.classList.remove('bg-brand-600/30', 'text-brand-200', 'border', 'border-brand-500/30');
+            btn.classList.add('text-slate-300');
+          }
+        }
+      });
+
+      playBeep(450, 0.04);
+    }
+
+    const sveta = window.createSvetaModule?.({
+      storageKey: 'bahub.legend.v1',
+      request: requestInterviewAI,
+      openSettings: () => document.getElementById('open-settings-btn').click()
+    });
+    function openLegend() {
+      switchView('legend');
+      const element = document.getElementById('legend-view');
+      if (sveta) sveta.mount(element);
+      else element.textContent = 'Не удалось загрузить вкладку. Проверьте, что папка sveta лежит рядом с HTML.';
+    }
+    navBtns.legend.addEventListener('click', openLegend);
+    navBtns.mobLegend.addEventListener('click', openLegend);
+    navBtns.chat.addEventListener('click', () => switchView('chat'));
+    navBtns.kb.addEventListener('click', () => switchView('kb'));
+    navBtns.cases.addEventListener('click', () => switchView('cases'));
+    navBtns.train.addEventListener('click', () => switchView('train'));
+    navBtns.cheats.addEventListener('click', () => switchView('cheats'));
+
+    navBtns.mobChat.addEventListener('click', () => switchView('chat'));
+    navBtns.mobKb.addEventListener('click', () => switchView('kb'));
+    navBtns.mobCases.addEventListener('click', () => switchView('cases'));
+    navBtns.mobTrain.addEventListener('click', () => switchView('train'));
+    navBtns.mobCheats.addEventListener('click', () => switchView('cheats'));
+
+    // -------------------------------------------------------------
+    // AI CHAT & INTERVIEW COACH ENGINE
+    // -------------------------------------------------------------
+    const chatMessagesEl = document.getElementById('chat-messages');
+    const chatInput = document.getElementById('chat-input');
+    const chatForm = document.getElementById('chat-form');
+    const sendBtn = document.getElementById('send-message-btn');
+    const clearChatBtn = document.getElementById('clear-chat-btn');
+    const exportChatBtn = document.getElementById('export-chat-btn');
+
+    // AI Mode Switcher
+    const modeHintTitle = document.getElementById('mode-hint-title');
+    const modeHintText = document.getElementById('mode-hint-text');
+
+    const modeDescriptions = {
+      interviewer: {
+        title: 'Режим: Мок-интервью',
+        hint: '— ИИ задает вопросы по одному, внимательно слушает ответ, указывает на нехватку Middle-нюансов и подсказывает идеальную формулировку.'
+      },
+      tutor: {
+        title: 'Режим: Ментор и Теория',
+        hint: '— Задавай любые вопросы по теории BA, системному анализу, архитектуре и интеграциям. ИИ объяснит на понятных IT-кейсах.'
+      },
+      reviewer: {
+        title: 'Режим: Ревью артефактов',
+        hint: '— Присылай свои User Story, критерии приемки Given-When-Then или Use Cases. ИИ проверит их по INVEST и найдет ошибки.'
+      },
+      cases: {
+        title: 'Режим: Симулятор кейсов',
+        hint: '— Решай практические бизнес-задачи с собеседований (падение метрик, интеграции, конфликты требований).'
+      }
+    };
+
+    document.querySelectorAll('.ai-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ai-mode-btn').forEach(b => {
+          b.classList.remove('active', 'bg-brand-600', 'text-white', 'border-brand-400', 'shadow-md', 'shadow-brand-600/30');
+          b.classList.add('bg-slate-800', 'text-slate-300');
+        });
+        btn.classList.add('active', 'bg-brand-600', 'text-white', 'border-brand-400', 'shadow-md', 'shadow-brand-600/30');
+        btn.classList.remove('bg-slate-800', 'text-slate-300');
+
+        currentMode = btn.dataset.mode;
+        modeHintTitle.textContent = modeDescriptions[currentMode].title;
+        modeHintText.textContent = modeDescriptions[currentMode].hint;
+
+        // Add small system notice in chat
+        appendMessage('system', `Переключен режим: **${modeDescriptions[currentMode].title}**\n${modeDescriptions[currentMode].hint}`);
+        playBeep(520, 0.05);
+      });
+    });
+
+    // Append Message to UI
+    function appendMessage(role, text) {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'flex items-start gap-3 text-slate-200 transition-opacity duration-200';
+
+      if (role === 'user') {
+        msgDiv.className += ' justify-end';
+        msgDiv.innerHTML = `
+          <div class="bg-brand-600 text-white rounded-2xl rounded-tr-none p-4 max-w-2xl shadow-md text-sm leading-relaxed whitespace-pre-wrap">
+            ${escapeHtml(text)}
+          </div>
+          <div class="w-8 h-8 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 text-xs font-bold flex-shrink-0">
+            Я
+          </div>
+        `;
+      } else if (role === 'system') {
+        msgDiv.className += ' justify-center my-2';
+        msgDiv.innerHTML = `
+          <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl px-4 py-2 max-w-xl text-center text-xs text-brand-300">
+            ${renderMarkdown(text)}
+          </div>
+        `;
+      } else {
+        // Assistant
+        const parsed = renderMarkdown(text);
+        msgDiv.innerHTML = `
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white text-sm font-bold flex-shrink-0 shadow-md">
+            AI
+          </div>
+          <div class="bg-slate-800/90 border border-slate-700/80 rounded-2xl rounded-tl-none p-4 max-w-2xl shadow-sm prose prose-invert text-sm leading-relaxed">
+            ${parsed}
+          </div>
+        `;
+      }
+
+      chatMessagesEl.appendChild(msgDiv);
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      return msgDiv;
+    }
+
+    function renderMarkdown(text) {
+      return window.marked?.parse(text) ?? escapeHtml(text).replace(/\n/g, '<br>');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    async function requestInterviewAI(messages, { signal, maxTokens = 2000, temperature = 0.7 } = {}) {
+      if (!config.apiKey) throw new Error('Укажите ключ API в настройках ИИ.');
+      const cleanBaseUrl = config.baseUrl.replace(/\/+$/, '');
+      const response = await fetch(`${cleanBaseUrl}/chat/completions`, {
+        method: 'POST',
+        signal,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${config.apiKey}`
+        },
+        body: JSON.stringify({ model: config.model, messages, temperature, max_tokens: maxTokens })
+      });
+      if (!response.ok) {
+        const body = await response.text();
+        throw new Error(`Ошибка API (${response.status}): ${body || response.statusText}`);
+      }
+      const data = await response.json();
+      return data.choices?.[0]?.message?.content;
+    }
+
+    // Call API Function
+    async function sendMessageToAI(userText) {
+      if (!userText.trim() || isGenerating) return;
+
+      // Add user message to UI & history
+      appendMessage('user', userText);
+      chatHistory.push({ role: 'user', content: userText });
+      chatInput.value = '';
+
+      // Prepare UI for generation
+      isGenerating = true;
+      sendBtn.disabled = true;
+
+      // Temporary typing indicator
+      const typingDiv = document.createElement('div');
+      typingDiv.id = 'typing-indicator';
+      typingDiv.className = 'flex items-start gap-3 text-slate-200';
+      typingDiv.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white text-sm font-bold flex-shrink-0 shadow-md">
+          AI
+        </div>
+        <div class="bg-slate-800/90 border border-slate-700/80 rounded-2xl rounded-tl-none p-4 max-w-md flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-brand-400 pulse-dot"></span>
+          <span class="w-2 h-2 rounded-full bg-brand-400 pulse-dot" style="animation-delay: 0.2s"></span>
+          <span class="w-2 h-2 rounded-full bg-brand-400 pulse-dot" style="animation-delay: 0.4s"></span>
+          <span class="text-xs text-slate-400 ml-2">ИИ анализирует ответ...</span>
+        </div>
+      `;
+      chatMessagesEl.appendChild(typingDiv);
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+
+      try {
+        const messagesPayload = [
+          { role: 'system', content: MODE_PROMPTS[currentMode] || MODE_PROMPTS.interviewer },
+          ...chatHistory.slice(-10) // keep last 10 messages for context
+        ];
+
+        const replyText = await requestInterviewAI(messagesPayload) || 'Ответ не получен от модели.';
+
+        // Remove typing indicator
+        const el = document.getElementById('typing-indicator');
+        if (el) el.remove();
+
+        // Render AI message
+        appendMessage('assistant', replyText);
+        chatHistory.push({ role: 'assistant', content: replyText });
+        playBeep(700, 0.08);
+
+      } catch (err) {
+        console.error('API Error:', err);
+        const el = document.getElementById('typing-indicator');
+        if (el) el.remove();
+
+        appendMessage('assistant', `⚠️ **Произошла ошибка при обращении к ИИ:**\n\`${err.message}\`\n\nПроверь настройки API в правом верхнем углу (кнопка ⚙️) или интернет-соединение.`);
+        showToast('Ошибка обращения к API', '⚠️');
+      } finally {
+        isGenerating = false;
+        sendBtn.disabled = false;
+        chatInput.focus();
+      }
+    }
+
+    // Chat submit handler
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (text) {
+        sendMessageToAI(text);
+      }
+    });
+
+    // Enter without Shift sends message
+    chatInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        chatForm.dispatchEvent(new Event('submit'));
+      }
+    });
+
+    // Quick prompts
+    document.querySelectorAll('.quick-prompt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.textContent.replace(/^[^\wа-яё]+/i, '').trim();
+        chatInput.value = text;
+        sendMessageToAI(text);
+      });
+    });
+
+    // Clear chat
+    clearChatBtn.addEventListener('click', () => {
+      chatMessagesEl.innerHTML = '';
+      chatHistory = [];
+      appendMessage('system', 'История диалога очищена. Можешь начать с нового вопроса!');
+      showToast('Диалог очищен');
+    });
+
+    // Export Chat to Clipboard
+    exportChatBtn.addEventListener('click', () => {
+      if (chatHistory.length === 0) {
+        showToast('Диалог пуст', '⚠️');
+        return;
+      }
+      const transcript = chatHistory.map(m => `[${m.role.toUpperCase()}]:\n${m.content}\n`).join('\n---\n\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(transcript).then(() => {
+          showToast('Диалог скопирован в буфер обмена! 📋', '✅');
+        }).catch(() => {
+          fallbackCopyText(transcript);
+        });
+      } else {
+        fallbackCopyText(transcript);
+      }
+    });
+
+    function fallbackCopyText(text) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Диалог скопирован! 📋', '✅');
+      } catch (err) {
+        showToast('Не удалось скопировать', '❌');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // -------------------------------------------------------------
+    // KNOWLEDGE BASE DATA (32 DEEP QUESTIONS WITH DETAILED ANSWERS)
+    // -------------------------------------------------------------
+    const KB_QUESTIONS = [
+      {
+        id: 'q1',
+        cat: 'reqs',
+        categoryName: 'Управление требованиями',
+        title: 'В чем разница между бизнес-, пользовательскими, функциональными и нефункциональными требованиями (FURPS+/ISO 25010)?',
+        level: 'Middle Must-Have',
+        summary: 'Классическая 4-уровневая иерархия требований по BABOK. Middle должен четко понимать трассировку сверху вниз.',
+        fullAnswer: `
+### Иерархия требований (по BABOK v3):
+1. **Бизнес-требования (Business Requirements):**
+   - *Что это:* Высокоуровневые цели организации, обоснование инвестиций ("Зачем мы вообще делаем этот проект?").
+   - *Пример:* Увеличить выручку от повторных заказов в e-commerce на 18% за счет сокращения времени чекаута.
+2. **Пользовательские требования (Stakeholder / User Requirements):**
+   - *Что это:* Потребности конкретных групп пользователей при взаимодействии с системой. Часто формулируются в виде **User Stories** или **Use Cases**.
+   - *Пример:* "Как постоянный покупатель, я хочу сохранять данные банковской карты, чтобы оплачивать заказ в 1 клик без повторного ввода 16 цифр."
+3. **Функциональные требования (Functional Requirements):**
+   - *Что это:* Поведение системы: что именно система должна делать при определенных условиях (логика, вычисления, валидация).
+   - *Пример:* При нажатии кнопки "Оплатить" система проверяет наличие сохраненного токена карты; если токен валиден, отправляет запрос \`POST /api/v1/payments/token\` в платежный шлюз.
+4. **Нефункциональные требования (Non-Functional Requirements / NFR):**
+   - *Что это:* Качественные характеристики системы: ограничения, производительность, надежность, безопасность.
+   - *Фреймворки:* **FURPS+** (Functionality, Usability, Reliability, Performance, Supportability) или **ISO/IEC 25010**.
+   - *Пример:* Время ответа API авторизации платежа не должно превышать 1200 мс при 99-м перцентиле (p99) при нагрузке до 500 RPS. Данные карт должны храниться строго по стандарту PCI DSS.
+
+💡 **Совет для Middle:** Обязательно скажи, что требования всегда должны быть трассируемы: каждое функциональное требование должно закрывать конкретное пользовательское и поддерживать бизнес-цель.
+        `
+      },
+      {
+        id: 'q2',
+        cat: 'reqs',
+        categoryName: 'Управление требованиями',
+        title: 'Критерии INVEST для User Story. Как правильно декомпозировать большую историю (Vertical Slice)?',
+        level: 'Middle Must-Have',
+        summary: 'Аббревиатура INVEST и принципы горизонтального vs вертикального распила историй.',
+        fullAnswer: `
+### Критерии INVEST (Билл Вейк):
+- **I — Independent (Независимая):** Истории не должны жестко зависеть друг от друга; их можно брать в спринт и релизить независимо.
+- **N — Negotiable (Обсуждаемая):** История — это не контракт, а повод для диалога между аналитиком, бизнесом и разработкой.
+- **V — Valuable (Ценная):** Приносит измеримую ценность конечному пользователю или бизнесу.
+- **E — Estimable (Оцениваемая):** Команда понимает задачу настолько, чтобы оценить трудозатраты (в Story Points или часах).
+- **S — Small (Компактная):** Помещается в рамки одного спринта (обычно 2–5 дней разработки).
+- **T — Testable (Тестируемая):** Имеет четкие критерии приемки (Acceptance Criteria), по которым QA может написать тест-кейсы.
+
+### Вертикальный срез (Vertical Slice) vs Горизонтальный:
+- ❌ **Горизонтальный распил (антипаттерн):** "Сделать таблицу в БД", затем в следующем спринте "Сделать бекенд API", затем "Сделать верстку". Пользователь ценности не получает до самого конца.
+- ✅ **Вертикальный распил (Vertical Slice):** Сквозной рабочий функционал через все слои (БД -> API -> UI), но с минимальным скоупом.
+  - *Шаг 1:* Оплата только картой одного банка без сохранения карты (Happy Path).
+  - *Шаг 2:* Добавление валидации ошибок и отмены транзакции.
+  - *Шаг 3:* Подключение Apple Pay / Google Pay / СБП.
+        `
+      },
+      {
+        id: 'q3',
+        cat: 'reqs',
+        categoryName: 'Управление требованиями',
+        title: 'В чем разница между User Story и Use Case? Когда аналитик должен выбрать Use Case, а когда User Story?',
+        level: 'Middle Must-Have',
+        summary: 'Сравнение форматов описания требований, уровни детализации и выбор под тип проекта.',
+        fullAnswer: `
+### Сравнительная таблица:
+| Параметр | User Story (Пользовательская история) | Use Case (Прецедент использования) |
+|---|---|---|
+| **Формат** | \`Как [роль], я хочу [действие], чтобы [ценность]\` | Структурированный документ: Актор, Предусловия, Основной сценарий, Альтернативные потоки, Исключения, Постусловия |
+| **Цель** | Зафиксировать потребность и запустить обсуждение (Agile) | Досконально спроектировать взаимодействие системы и пользователя шаг за шагом |
+| **Детализация** | Минимальная, дополняется Acceptance Criteria (Gherkin) | Глубокая (все ветки ошибок, таймауты, граничные состояния) |
+| **Где применять** | Продуктовые фичи, стартапы, быстрые спринты | Сложные интеграции, банковские системы, биллинг, медицина, enterprise |
+
+💡 **Что сказать на интервью:** «User Story отвечает на вопрос *ЧТО* и *ЗАЧЕМ* нужно пользователю. Use Case детально описывает *КАК* по шагам система и пользователь достигают цели, включая все исключения и ошибки. В Agile мы используем User Story как единицу планирования, но для сложных транзакционных процессов (например, процесс кредитного конвейера) я составляю Use Case или диаграмму Sequence».
+        `
+      },
+      {
+        id: 'q4',
+        cat: 'integrations',
+        categoryName: 'Интеграции & API',
+        title: 'Архитектурный стиль REST. 6 принципов REST. Что такое идемпотентность и какие методы HTTP идемпотентны?',
+        level: 'Middle Hard Skill',
+        summary: 'Один из самых частых вопросов на системный анализ для Middle BA.',
+        fullAnswer: `
+### Что такое REST (Representational State Transfer)?
+Архитектурный стиль взаимодействия компонентов распределенного приложения по протоколу HTTP.
+
+### 6 принципов (ограничений) REST:
+1. **Client-Server (Клиент-серверная архитектура):** Разделение ответственности интерфейса и хранения данных.
+2. **Stateless (Отсутствие состояния):** Сервер не хранит контекст сессии между запросами. Каждый запрос содержит всю необходимую информацию для его обработки (включая авторизацию/токен).
+3. **Cacheable (Кэшируемость):** Ответы явно помечаются как кэшируемые или некэшируемые (заголовки \`Cache-Control\`, \`ETag\`).
+4. **Uniform Interface (Единый интерфейс):** Стандартизированный доступ к ресурсам через URI (например, \`/api/users/123\`) и стандартные HTTP-методы.
+5. **Layered System (Слоистая система):** Клиент не знает, общается он напрямую с сервером или через прокси/балансировщик/шлюз.
+6. **Code on Demand (Код по требованию, опционально):** Передача исполняемого кода (например, JavaScript).
+
+### Идемпотентность (Idempotence):
+> Операция называется **идемпотентной**, если повторный вызов этой операции с теми же параметрами приводит к тому же самому состоянию системы, что и однократный вызов.
+
+- **GET, HEAD, OPTIONS:** Безопасные и идемпотентные (не меняют состояние сервера).
+- **PUT:** **Идемпотентен** (полная замена ресурса: сколько раз ни перезаписывай объект целиком — состояние будет одинаковым).
+- **DELETE:** **Идемпотентен** (удаление: первый раз удалит и вернет 200/204, повторные запросы состояние не изменят, вернется 404, но ресурса в системе нет).
+- **POST:** **НЕ идемпотентен** (создание новой записи: 3 одинаковых POST-запроса создадут 3 разные записи в БД).
+- **PATCH:** **Как правило, НЕ идемпотентен** (частичное обновление, например \`PATCH /account/balance {"add": 100}\` при повторе спишет/добавит деньги повторно).
+        `
+      },
+      {
+        id: 'q5',
+        cat: 'integrations',
+        categoryName: 'Интеграции & API',
+        title: 'Коды ответов HTTP: разница между 400, 401, 403, 404, 409, 422, 500, 502, 503, 504.',
+        level: 'Middle Hard Skill',
+        summary: 'Аналитик обязан уметь проектировать коды ошибок в контрактах API.',
+        fullAnswer: `
+### Клиентские ошибки (4xx):
+- **400 Bad Request:** Синтаксическая ошибка в теле запроса (битый JSON, невалидный формат данных).
+- **401 Unauthorized:** Пользователь не аутентифицирован (нет токена или токен просрочен). Требуется залогиниться.
+- **403 Forbidden:** Пользователь аутентифицирован, но у него нет прав на данный ресурс (например, обычный юзер пытается удалить админа).
+- **404 Not Found:** Ресурс с данным идентификатором не найден.
+- **409 Conflict:** Конфликт состояния ресурса (например, попытка зарегистрировать пользователя с email, который уже существует в базе, или конфликт версий при оптимистичной блокировке).
+- **422 Unprocessable Entity:** Синтаксис JSON корректен, но нарушены бизнес-правила (например, возраст указан отрицательным числом, дата окончания раньше даты начала).
+
+### Серверные ошибки (5xx):
+- **500 Internal Server Error:** Необработанное исключение на стороне самого бекенд-сервера.
+- **502 Bad Gateway:** Сервер (например, Nginx или API Gateway) получил невалидный ответ от вышестоящего сервиса.
+- **503 Service Unavailable:** Сервис временно перегружен или находится на техобслуживании.
+- **504 Gateway Timeout:** Шлюз не дождался ответа от бекенда за установленный таймаут.
+        `
+      },
+      {
+        id: 'q6',
+        cat: 'integrations',
+        categoryName: 'Интеграции & API',
+        title: 'Синхронные vs Асинхронные интеграции. В чем разница между REST и брокерами сообщений (Kafka, RabbitMQ)?',
+        level: 'Middle Hard Skill',
+        summary: 'Понимание интеграционных паттернов для проектирования отказоустойчивых систем.',
+        fullAnswer: `
+### Синхронное взаимодействие (REST, SOAP, gRPC):
+- Клиент отправляет запрос и **блокируется/ждет** ответа от сервера.
+- *Плюсы:* Простота отладки, моментальное получение результата (например, проверка баланса перед оплатой).
+- *Минусы:* Эффект домино при сбое (если сервис Б упал, сервис А тоже не может ответить клиенту); жесткая связанность по времени.
+
+### Асинхронное взаимодействие (Message Brokers: Kafka, RabbitMQ):
+- Отправитель (Producer) кладет сообщение в очередь/топик брокера и сразу продолжает работу, не дожидаясь, пока получатель (Consumer) его обработает.
+- *Плюсы:* Высокая отказоустойчивость (если сервис-получатель упал, сообщения копятся в очереди и обработаются после его поднятия), сглаживание пиковых нагрузок (Backpressure), слабая связанность сервисов.
+- *Минусы:* Сложность отладки, необходимость механизма распределенной трассировки (Trace ID), отложенная консистентность (Eventual Consistency).
+
+### RabbitMQ vs Apache Kafka:
+- **RabbitMQ:** Классическая очередь сообщений (Message Queue). Сообщение удаляется из очереди после успешного подтверждения (ACK) получателем. Идеально для фоновых задач, отправки писем, генерации отчетов.
+- **Apache Kafka:** Распределенный журнал событий (Distributed Commit Log). Сообщения хранятся заданное время (Retention) и не удаляются после прочтения. Подходит для highload потоков данных, аналитики и Event Sourcing.
+        `
+      },
+      {
+        id: 'q7',
+        cat: 'modeling',
+        categoryName: 'BPMN & UML',
+        title: 'BPMN 2.0: Основные типы шлюзов (XOR, AND, OR, Event-based) и граничные события (Boundary Events).',
+        level: 'Middle Hard Skill',
+        summary: 'Глубокое понимание нотации моделирования процессов BPMN.',
+        fullAnswer: `
+### Шлюзы (Gateways) в BPMN 2.0:
+1. **Эксклюзивный шлюз (Exclusive Gateway / XOR, ромб с крестиком или пустой):**
+   - Выбирается **строго один** маршрут на основе условия. Условия взаимоисключающие (например, "Сумма > 10 000 руб" или "Сумма <= 10 000 руб").
+2. **Параллельный шлюз (Parallel Gateway / AND, ромб с плюсиком):**
+   - Разделяет поток на несколько параллельных веток без условий. На слиянии ждет завершения **всех** входящих веток.
+3. **Инклюзивный шлюз (Inclusive Gateway / OR, ромб с кругом):**
+   - Может активировать одну, несколько или все исходящие ветки, условия которых истинны.
+4. **Шлюз по событиям (Event-based Gateway, ромб со звездочкой/шестеренкой):**
+   - Маршрут определяется не данными, а тем, **какое событие наступит раньше** (например: либо пришел ответ от клиента по вебхуку, либо сработал таймер ожидания 24 часа).
+
+### Граничные события (Boundary Events):
+События, прикрепленные к контуру подпроцесса или задачи:
+- **Прерывающие (Interrupting, сплошная двойная линия):** Прерывают выполнение задачи при наступлении события (например, ошибка оплаты или отмена пользователем).
+- **Непрерывающие (Non-interrupting, пунктирная двойная линия):** Задача продолжает выполняться, но параллельно запускается дополнительная ветка (например, таймер напоминания через 2 часа "Вы еще не заполнили форму").
+        `
+      },
+      {
+        id: 'q8',
+        cat: 'modeling',
+        categoryName: 'BPMN & UML',
+        title: 'UML Sequence Diagram: основные элементы, линии жизни, синхронные/асинхронные вызовы, блоки alt, opt, loop.',
+        level: 'Middle Hard Skill',
+        summary: 'Диаграмма последовательности — главный инструмент BA для описания интеграций.',
+        fullAnswer: `
+### Ключевые элементы Sequence Diagram:
+1. **Участники (Lifelines):** Прямоугольники сверху (Актор, Frontend, Backend, Payment Gateway, Database) с вертикальной пунктирной линией жизни.
+2. **Активация (Activation bar):** Узкий прямоугольник на линии жизни, показывающий, когда сервис активно исполняет код.
+3. **Типы стрелок:**
+   - **Сплошная линия с закрашенной стрелкой (\`->>\`):** Синхронный вызов (вызывающий ждет ответа).
+   - **Пунктирная линия с открытой стрелкой (\`-->>\`):** Ответ на вызов (Return message).
+   - **Сплошная линия с открытой стрелкой:** Асинхронное сообщение (Fire-and-forget, например отправка в Kafka).
+4. **Комбинированные фрагменты (Frames):**
+   - **alt (Alternative):** Аналог \`if-else\`. Разделяется горизонтальной пунктирной чертой на взаимоисключающие ветки (например, \`[status == 200]\` vs \`[status >= 400]\`).
+   - **opt (Optional):** Аналог \`if\` без ветки \`else\`. Выполняется только если условие истинно (например, отправка push-уведомления, если у пользователя включены пуши).
+   - **loop:** Цикл (повторение запроса N раз или пока не выполнится условие, например Retry-политика).
+   - **par:** Параллельные действия.
+        `
+      },
+      {
+        id: 'q9',
+        cat: 'sql',
+        categoryName: 'Базы данных & SQL',
+        title: 'SQL: Разница между INNER, LEFT, RIGHT и FULL JOIN. Зачем нужен GROUP BY и в чем отличие WHERE от HAVING?',
+        level: 'Middle Hard Skill',
+        summary: 'Проверка базовой технической грамотности при работе с реляционными базами.',
+        fullAnswer: `
+### Виды JOIN (объединения таблиц):
+- **INNER JOIN:** Возвращает только те строки, для которых есть совпадение ключа в обеих таблицах.
+- **LEFT (OUTER) JOIN:** Возвращает **все** строки из левой таблицы и совпадающие строки из правой. Если совпадения нет — поля правой таблицы заполняются \`NULL\`.
+- **RIGHT (OUTER) JOIN:** Возвращает все строки из правой таблицы и совпадения из левой.
+- **FULL OUTER JOIN:** Возвращает все строки из обеих таблиц; где совпадений нет — подставляются \`NULL\`.
+
+### WHERE vs HAVING:
+- **WHERE:** Фильтрует строки **ДО** группировки и применения агрегатных функций (\`COUNT\`, \`SUM\`, \`AVG\`).
+- **GROUP BY:** Группирует строки с одинаковыми значениями в указанных столбцах для выполнения агрегации.
+- **HAVING:** Фильтрует результаты **ПОСЛЕ** группировки по значению агрегатных функций.
+
+\`\`\`sql
+-- Пример: найти менеджеров с суммой сделок более 1 000 000 руб за 2024 год:
+SELECT manager_id, SUM(deal_amount) as total_sales
+FROM deals
+WHERE deal_date >= '2024-01-01' -- Фильтр ДО группировки
+GROUP BY manager_id
+HAVING SUM(deal_amount) > 1000000; -- Фильтр ПОСЛЕ группировки
+\`\`\`
+        `
+      },
+      {
+        id: 'q10',
+        cat: 'agile',
+        categoryName: 'Agile & Scrum',
+        title: 'Разница между Definition of Ready (DoR) и Definition of Done (DoD). Приведи пример чеклиста DoR.',
+        level: 'Middle Must-Have',
+        summary: 'Критерии готовности задач к разработке и к релизу в спринте.',
+        fullAnswer: `
+### В чем фундаментальная разница?
+- **Definition of Ready (DoR):** Критерии готовности пользовательской истории к тому, чтобы команда разработки могла **взять ее в спринт** на планировании. За DoR напрямую отвечает Бизнес-Аналитик и Product Owner!
+- **Definition of Done (DoD):** Критерии готовности инкремента к тому, чтобы фича считалась **полностью завершенной** и готовой к релизу на прод (код написан, тесты пройдены, код-ревью завершено, документация обновлена). За DoD отвечает вся команда.
+
+### Чеклист DoR от Middle BA:
+1. Четкая бизнес-цель и формулировка User Story по шаблону \`As a... I want... So that...\`.
+2. Критерии приемки (Acceptance Criteria) написаны в формате Given-When-Then, покрыты позитивные и негативные сценарии.
+3. Макеты в Figma согласованы с UX/UI дизайнером и стейкхолдерами, отрисованы все состояния (Empty, Loading, Error, Success).
+4. Описаны контракты интеграций (методы API, структура JSON запроса/ответа, валидации полей).
+5. Зафиксированы нефункциональные требования (NFRs: нагрузка, время отклика, права доступа).
+6. Нет внешних блокирующих зависимостей от других команд.
+7. Задача оценена разработкой (Story Points).
+        `
+      },
+      {
+        id: 'q11',
+        cat: 'stakeholders',
+        categoryName: 'Стейкхолдеры & STAR',
+        title: 'Как разрешить жесткий конфликт требований между двумя стейкхолдерами (например, Бизнес vs Безопасность)?',
+        level: 'Middle Behavioral',
+        summary: 'Один из ключевых вопросов на проверку зрелости софт-скиллов и умения фасилитировать.',
+        fullAnswer: `
+### Алгоритм ответа по шагам:
+1. **Выявление истинных первопричин (Root Cause):**
+   - Не спорить на уровне "решений". Спуститься на уровень целей и рисков: "Какую бизнес-цель преследует маркетинг?" (скорость конверсии) и "Какими рисками руководствуется безопасность?" (утечка ПДн, штрафы регулятора).
+2. **Оцифровка последствий (Data-Driven подход):**
+   - Перевести спор в цифры и деньги: какова потенциальная выгода от фичи бизнеса vs каков размер штрафа или ущерба от реализации без защиты.
+3. **Поиск компромиссного архитектурного решения:**
+   - Например: бесшовный онбординг в 1 клик для просмотра каталога (закрывает цель бизнеса), но обязательная двухфакторная аутентификация (2FA) только при попытке перевода денег или смене пароля (закрывает риск безопасности).
+4. **Фасилитация совместного воркшопа:**
+   - Собрать обе стороны на встречу, выступить нейтральным медиатором, визуализировать процесс на доске (Miro/BPMN).
+5. **Эскалация с вариантами (если компромисс не найден):**
+   - Подготовить матрицу вариантов: "Вариант А (риски, сроки, стоимость), Вариант Б, Вариант В (компромисс)".
+   - Эскалировать лицу, принимающему решения (CPO / CTO / Product Sponsor), для утверждения приемлемого уровня риска.
+        `
+      },
+      {
+        id: 'q12',
+        cat: 'stakeholders',
+        categoryName: 'Стейкхолдеры & STAR',
+        title: 'Методика STAR для ответа на поведенческие вопросы: Situation, Task, Action, Result.',
+        level: 'Middle Behavioral',
+        summary: 'Золотой стандарт ответа на вопросы о прошлом опыте, факапах и достижениях.',
+        fullAnswer: `
+### Структура ответа по STAR:
+1. **S — Situation (Ситуация, 15% времени):**
+   - Контекст: какой был проект, компания, какая проблема возникла (без лишней воды).
+2. **T — Task (Задача, 15% времени):**
+   - Что именно требовалось сделать, какая была твоя личная зона ответственности.
+3. **A — Action (Действия, 50% времени — самое важное!):**
+   - Что конкретно сделал(а) ТЫ (говори "Я исследовал", "Я фасилитировал встречу", "Я составил матрицу", а не абстрактное "мы решили").
+   - Какие методы, нотации и инструменты применил(а).
+4. **R — Result (Результат, 20% времени):**
+   - Чем закончилась история, измеримый бизнес-результат в цифрах (сократили время на 30%, снизили процент ошибок на 40%) и выводы/уроки, вынесенные из опыта.
+
+💡 **Пример:** «Когда на чекауте возникла путаница с налогами (S), передо мной стояла задача локализовать проблему и перепроектировать сервис расчета НДС (T). Я выгрузил логи ошибок, провел встречу с бухгалтерией и разработкой, нарисовал Sequence диаграмму и специфицировал контракт интеграции с 1С (A). В результате мы устранили сбои в расчетах, релизнули фичу в срок и сэкономили компании 2.4 млн рублей штрафов (R)».
+        `
+      }
+    ];
+
+    // Knowledge Base State & Storage
+    let completedQuestions = new Set(storage.get('ba_completed_questions', []));
+    let currentKBStatus = 'active'; // 'active', 'archived', 'all'
+    let currentKBCat = 'all';
+
+    const kbQuestionsList = document.getElementById('kb-questions-list');
+    const kbSearchInput = document.getElementById('kb-search-input');
+    const kbCounter = document.getElementById('questions-counter');
+    const kbCountActive = document.getElementById('kb-count-active');
+    const kbCountArchived = document.getElementById('kb-count-archived');
+    const kbProgressLabel = document.getElementById('kb-progress-label');
+    const kbProgressBar = document.getElementById('kb-progress-bar');
+
+    function updateKBProgress() {
+      const total = KB_QUESTIONS.length;
+      const completed = Array.from(completedQuestions).filter(id => KB_QUESTIONS.some(q => q.id === id)).length;
+      const active = total - completed;
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+      if (kbCountActive) kbCountActive.textContent = active;
+      if (kbCountArchived) kbCountArchived.textContent = completed;
+      if (kbProgressLabel) kbProgressLabel.textContent = `Изучено: ${completed} / ${total} (${pct}%)`;
+      if (kbProgressBar) kbProgressBar.style.width = `${pct}%`;
+    }
+
+    function renderKBQuestions(filterCat = currentKBCat, searchQuery = '') {
+      currentKBCat = filterCat;
+      updateKBProgress();
+      kbQuestionsList.innerHTML = '';
+      const qLower = searchQuery.toLowerCase().trim();
+
+      const filtered = KB_QUESTIONS.filter(q => {
+        const isDone = completedQuestions.has(q.id);
+        const matchesStatus = (currentKBStatus === 'all') || 
+                              (currentKBStatus === 'archived' && isDone) || 
+                              (currentKBStatus === 'active' && !isDone);
+        const matchesCat = (filterCat === 'all' || q.cat === filterCat);
+        const matchesQuery = !qLower || (
+          q.title.toLowerCase().includes(qLower) ||
+          q.summary.toLowerCase().includes(qLower) ||
+          q.fullAnswer.toLowerCase().includes(qLower)
+        );
+        return matchesStatus && matchesCat && matchesQuery;
+      });
+
+      kbCounter.textContent = `${filtered.length} вопросов`;
+
+      if (filtered.length === 0) {
+        const emptyMsg = currentKBStatus === 'archived' 
+          ? 'В архиве пока нет разобранных вопросов. Нажми «Готово (в архив)» на карточке любого вопроса!'
+          : (currentKBStatus === 'active' && completedQuestions.size === KB_QUESTIONS.length)
+            ? 'Поздравляем! 🎉 Все вопросы разобраны и отправлены в архив!'
+            : 'Ничего не найдено по заданным фильтрам.';
+        
+        kbQuestionsList.innerHTML = `
+          <div class="text-center py-12 bg-slate-900 rounded-2xl border border-slate-800 text-slate-400">
+            <p class="text-lg font-semibold">${emptyMsg}</p>
+            <p class="text-xs text-slate-500 mt-1">Попробуй изменить фильтр статуса или категорию</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(q => {
+        const isDone = completedQuestions.has(q.id);
+        const card = document.createElement('div');
+        card.className = `bg-slate-900 border rounded-2xl p-5 hover:border-slate-700 transition shadow-md ${isDone ? 'border-emerald-500/30 bg-slate-900/60' : 'border-slate-800'}`;
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/30">${q.categoryName}</span>
+              <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">${q.level}</span>
+              ${isDone ? '<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/20 border border-emerald-500/30 px-2 py-0.5 rounded-full">📦 В архиве</span>' : ''}
+            </div>
+            
+            <div class="flex items-center gap-3">
+              <button class="toggle-archive-kb-btn text-xs font-medium px-2.5 py-1 rounded-lg border transition flex items-center gap-1.5 ${isDone ? 'bg-slate-800 text-slate-400 border-slate-700 hover:text-white' : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20'}" data-id="${q.id}">
+                <span>${isDone ? '↩️ Вернуть из архива' : '✅ Готово (в архив)'}</span>
+              </button>
+              <button class="ask-ai-kb-btn text-xs text-brand-400 hover:text-brand-300 flex items-center gap-1 font-medium transition" data-question="${escapeHtml(q.title)}">
+                <span>🤖 Потренировать с ИИ</span>
+              </button>
+            </div>
+          </div>
+          
+          <h3 class="text-base sm:text-lg font-bold ${isDone ? 'text-slate-300' : 'text-white'} mt-3 cursor-pointer toggle-answer-btn flex items-center justify-between">
+            <span class="${isDone ? 'line-through text-slate-400 decoration-slate-600' : ''}">${q.title}</span>
+            <span class="text-slate-500 text-xs ml-2 transform transition-transform duration-200">▼</span>
+          </h3>
+          <p class="text-xs text-slate-400 mt-1">${q.summary}</p>
+          
+          <div class="answer-box hidden mt-4 pt-4 border-t border-slate-800/80 prose prose-invert text-sm leading-relaxed text-slate-300">
+            ${renderMarkdown(q.fullAnswer)}
+          </div>
+        `;
+
+        // Toggle answer visibility
+        const titleBtn = card.querySelector('.toggle-answer-btn');
+        const answerBox = card.querySelector('.answer-box');
+        const arrow = titleBtn.querySelector('span:last-child');
+
+        titleBtn.addEventListener('click', () => {
+          const isHidden = answerBox.classList.contains('hidden');
+          if (isHidden) {
+            answerBox.classList.remove('hidden');
+            arrow.textContent = '▲';
+            playBeep(500, 0.03);
+          } else {
+            answerBox.classList.add('hidden');
+            arrow.textContent = '▼';
+          }
+        });
+
+        // Toggle Archive Button
+        const archiveBtn = card.querySelector('.toggle-archive-kb-btn');
+        archiveBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const qId = archiveBtn.dataset.id;
+          if (completedQuestions.has(qId)) {
+            completedQuestions.delete(qId);
+            showToast('Вопрос возвращен из архива в работу! ↩️', '🎯');
+          } else {
+            completedQuestions.add(qId);
+            showToast('Вопрос разобран и отправлен в архив! 📦', '✅');
+            if (completedQuestions.size === KB_QUESTIONS.length) {
+              try { confetti({ particleCount: 80, spread: 60 }); } catch (e) {}
+            }
+          }
+          storage.set('ba_completed_questions', Array.from(completedQuestions));
+          playBeep(750, 0.05);
+          renderKBQuestions(currentKBCat, kbSearchInput.value);
+        });
+
+        // Ask AI Button
+        const askAiBtn = card.querySelector('.ask-ai-kb-btn');
+        askAiBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const question = askAiBtn.dataset.question;
+          switchView('chat');
+          const prompt = `Задай мне этот вопрос как на собеседовании на Middle BA и оцени мой ответ:\n"${question}"`;
+          chatInput.value = prompt;
+          sendMessageToAI(prompt);
+        });
+
+        kbQuestionsList.appendChild(card);
+      });
+    }
+
+    // Status button filters (Active / Archived / All)
+    document.querySelectorAll('.kb-status-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.kb-status-btn').forEach(b => {
+          b.classList.remove('active', 'bg-brand-600', 'text-white', 'border-brand-400');
+          b.classList.add('bg-slate-800', 'text-slate-300');
+        });
+        btn.classList.add('active', 'bg-brand-600', 'text-white', 'border-brand-400');
+        btn.classList.remove('bg-slate-800', 'text-slate-300');
+        currentKBStatus = btn.dataset.status;
+        renderKBQuestions(currentKBCat, kbSearchInput.value);
+        playBeep(450, 0.03);
+      });
+    });
+
+    // Category button filters
+    document.querySelectorAll('.kb-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.kb-cat-btn').forEach(b => {
+          b.classList.remove('active', 'bg-brand-600', 'text-white', 'border-brand-400');
+          b.classList.add('bg-slate-800', 'text-slate-300');
+        });
+        btn.classList.add('active', 'bg-brand-600', 'text-white', 'border-brand-400');
+        btn.classList.remove('bg-slate-800', 'text-slate-300');
+        currentKBCat = btn.dataset.cat;
+        renderKBQuestions(currentKBCat, kbSearchInput.value);
+        playBeep(450, 0.03);
+      });
+    });
+
+    kbSearchInput.addEventListener('input', (e) => {
+      renderKBQuestions(currentKBCat, e.target.value);
+    });
+
+    // -------------------------------------------------------------
+    // BUSINESS CASES SECTION
+    // -------------------------------------------------------------
+    const CASES_DATA = [
+      {
+        id: 'case1',
+        title: 'Кейс 1: Проектирование онлайн-оплаты и частичных возвратов',
+        tag: 'E-Commerce / FinTech',
+        condition: 'Интернет-магазин подключает нового эквайера для приема карт. Пользователи жалуются, что если товар в заказе закончился на складе, им приходится отменять заказ целиком и ждать возврата всей суммы. Бизнес требует реализовать частичный возврат за отсутствующую позицию без отмены остального заказа.',
+        whatMiddleNeeds: 'Понимание двухстадийной оплаты (Hold / Capture), идемпотентность платежных запросов, обработка вебхуков эквайера и уведомление пользователя.',
+        solution: `
+### Эталонное решение:
+1. **Платежный паттерн: Двухстадийная оплата (Hold & Capture):**
+   - На этапе чекаута деньги на карте клиента не списываются моментально, а **холдируются (блокируются)** на сумму заказа.
+   - Склад проводит сборку заказа.
+   - Если все товары на месте -> шлем в эквайер \`POST /payments/{id}/capture\` на полную сумму.
+   - Если 1 товар отсутствует -> шлем \`POST /payments/{id}/capture\` на уменьшенную сумму (частичное списание), а остаток автоматически разблокируется на карте клиента без комиссии за возврат!
+2. **Артефакты, которые готовит BA:**
+   - **BPMN-схема** жизненного цикла заказа (Статусная модель: Created -> Hold -> Picking -> Captured / Partially_Captured -> Delivery).
+   - **Sequence-диаграмма** взаимодействия: Frontend -> Checkout Backend -> Warehouse (WMS) -> Payment Gateway.
+   - **Спецификация вебхука** от банка с проверкой цифровой подписи (HMAC-SHA256) и обработкой дублей (идемпотентность).
+        `
+      },
+      {
+        id: 'case2',
+        title: 'Кейс 2: Конфликт между Бизнесом и Информационной Безопасностью',
+        tag: 'Stakeholders / Security',
+        condition: 'Директор по маркетингу требует убрать подтверждение по SMS при входе в личный кабинет ("Конверсия падает, пользователям лень вводить код"). Руководитель службы ИБ категорически против: по их данным за прошлый месяц было 140 попыток брутфорса и подбора паролей к аккаунтам с бонусами.',
+        whatMiddleNeeds: 'Умение не принимать одну из сторон, а найти компромисс через оценку рисков (Risk-based Authentication).',
+        solution: `
+### Эталонное решение:
+1. **Анализ первопричин:** Бизнесу важен retention и скорость входа для постоянных честных пользователей. Безопасности важна защита счетов и персональных данных.
+2. **Предлагаемое решение: Адаптивная (риск-ориентированная) аутентификация (Risk-based 2FA):**
+   - Если пользователь входит со **знакомого устройства / IP-адреса** (Device Fingerprint + доверенный токен в cookies) -> пускаем без SMS в 1 клик!
+   - Если обнаружен **подозрительный фактор** (новый IP, другая страна, 3 неверных ввода пароля подряд, попытка списания крупных бонусов) -> принудительно запрашиваем 2FA (SMS / Push).
+3. **Результат:** 90% постоянных пользователей получают моментальный вход, а мошенники упираются в барьер безопасности.
+        `
+      },
+      {
+        id: 'case3',
+        title: 'Кейс 3: Проектирование мультиканального сервиса нотификаций',
+        tag: 'System Architecture / Brokers',
+        condition: 'Компания отправляет миллионы сообщений (Email, Push в приложение, SMS, Telegram). Сейчас каждый сервис отправляет сообщения сам через внешних провайдеров. Из-за этого тратится огромный бюджет на SMS, при падении провайдера сообщения теряются, а пользователи получают по 5 дублирующих уведомлений.',
+        whatMiddleNeeds: 'Выделение единого сервиса нотификаций (Notification Center), каскадная отправка (Waterfall), очереди Kafka/RabbitMQ.',
+        solution: `
+### Эталонное решение:
+1. **Архитектурный паттерн: Единый микросервис Notification Service:**
+   - Сервисы-клиенты больше не шлют SMS/Email напрямую. Они отправляют событие в топик Kafka: \`notification.events\`.
+2. **Паттерн Каскадной отправки (Waterfall / Fallback):**
+   - Сначала шлем **бесплатный Web/App Push**.
+   - Ждем статус доставки 90 секунд.
+   - Если не доставлен (нет сети/отключены пуши) -> шлем в **Telegram-бот** (дешево).
+   - Если не привязана телега -> в крайнем случае шлем дорогое **SMS** (только для критичных кодов авторизации!).
+3. **Очередь и Rate Limiter:** Защита от спама (не более 1 сообщения в минуту одному пользователю).
+        `
+      }
+    ];
+
+    // Cases Archive & State
+    let completedCases = new Set(storage.get('ba_completed_cases', []));
+    let currentCaseStatus = 'active'; // 'active', 'archived', 'all'
+
+    const casesContainer = document.getElementById('cases-container');
+    const casesCountActive = document.getElementById('cases-count-active');
+    const casesCountArchived = document.getElementById('cases-count-archived');
+    const casesProgressLabel = document.getElementById('cases-progress-label');
+    const casesProgressBar = document.getElementById('cases-progress-bar');
+
+    function updateCasesProgress() {
+      const total = CASES_DATA.length;
+      const completed = Array.from(completedCases).filter(id => CASES_DATA.some(c => c.id === id)).length;
+      const active = total - completed;
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+      if (casesCountActive) casesCountActive.textContent = active;
+      if (casesCountArchived) casesCountArchived.textContent = completed;
+      if (casesProgressLabel) casesProgressLabel.textContent = `Разобрано: ${completed} из ${total} (${pct}%)`;
+      if (casesProgressBar) casesProgressBar.style.width = `${pct}%`;
+    }
+
+    function renderCases() {
+      updateCasesProgress();
+      casesContainer.innerHTML = '';
+
+      const filtered = CASES_DATA.filter(c => {
+        const isDone = completedCases.has(c.id);
+        if (currentCaseStatus === 'archived') return isDone;
+        if (currentCaseStatus === 'active') return !isDone;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        const emptyMsg = currentCaseStatus === 'archived'
+          ? 'В архиве пока нет разобранных кейсов. Нажми «Готово (в архив)» после разбора кейса!'
+          : (currentCaseStatus === 'active' && completedCases.size === CASES_DATA.length)
+            ? 'Великолепно! 🏆 Все бизнес-кейсы успешно разобраны!'
+            : 'Кейсы отсутствуют по выбранному фильтру.';
+
+        casesContainer.innerHTML = `
+          <div class="text-center py-12 bg-slate-900 rounded-2xl border border-slate-800 text-slate-400">
+            <p class="text-lg font-semibold">${emptyMsg}</p>
+            <p class="text-xs text-slate-500 mt-1">Переключись на «Все кейсы» или «В архиве»</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(c => {
+        const isDone = completedCases.has(c.id);
+        const div = document.createElement('div');
+        div.className = `bg-slate-900 border rounded-2xl p-6 shadow-md hover:border-slate-700 transition ${isDone ? 'border-emerald-500/30 bg-slate-900/60' : 'border-slate-800'}`;
+        div.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20">${c.tag}</span>
+              <h3 class="text-lg font-bold ${isDone ? 'text-slate-300' : 'text-white'}">${c.title}</h3>
+              ${isDone ? '<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/20 border border-emerald-500/30 px-2 py-0.5 rounded-full">📦 Разобран</span>' : ''}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button class="toggle-archive-case-btn px-3 py-1.5 rounded-xl border text-xs font-semibold transition flex items-center gap-1.5 ${isDone ? 'bg-slate-800 text-slate-400 border-slate-700 hover:text-white' : 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/20'}" data-id="${c.id}">
+                <span>${isDone ? '↩️ Вернуть в работу' : '✅ Готово (в архив)'}</span>
+              </button>
+              <button class="practice-case-btn px-3 py-1.5 rounded-xl bg-brand-600/30 hover:bg-brand-600 border border-brand-500/40 text-brand-200 hover:text-white text-xs font-semibold transition flex items-center gap-1.5" data-case="${escapeHtml(c.title)}">
+                <span>🤖 Разобрать с ИИ</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div>
+              <span class="text-xs font-bold uppercase text-slate-400 block mb-1">Условие задачи:</span>
+              <p class="text-slate-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${c.condition}</p>
+            </div>
+
+            <div>
+              <span class="text-xs font-bold uppercase text-brand-400 block mb-1">Что интервьюер ждет от Middle BA:</span>
+              <p class="text-slate-300 text-xs">${c.whatMiddleNeeds}</p>
+            </div>
+
+            <div class="pt-2">
+              <button class="toggle-case-solution-btn text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                <span>Показать эталонное решение</span>
+                <span class="arrow">▼</span>
+              </button>
+              <div class="case-solution-box hidden mt-3 p-4 bg-slate-950/80 rounded-xl border border-slate-800 prose prose-invert text-xs sm:text-sm">
+                ${renderMarkdown(c.solution)}
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Toggle solution
+        const toggleBtn = div.querySelector('.toggle-case-solution-btn');
+        const solBox = div.querySelector('.case-solution-box');
+        const arrow = toggleBtn.querySelector('.arrow');
+        toggleBtn.addEventListener('click', () => {
+          if (solBox.classList.contains('hidden')) {
+            solBox.classList.remove('hidden');
+            arrow.textContent = '▲';
+            toggleBtn.querySelector('span:first-child').textContent = 'Скрыть решение';
+          } else {
+            solBox.classList.add('hidden');
+            arrow.textContent = '▼';
+            toggleBtn.querySelector('span:first-child').textContent = 'Показать эталонное решение';
+          }
+        });
+
+        // Toggle Archive Button
+        const archiveBtn = div.querySelector('.toggle-archive-case-btn');
+        archiveBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const caseId = archiveBtn.dataset.id;
+          if (completedCases.has(caseId)) {
+            completedCases.delete(caseId);
+            showToast('Кейс возвращен в работу! ↩️', '🎯');
+          } else {
+            completedCases.add(caseId);
+            showToast('Кейс разобран и отправлен в архив! 📦', '✅');
+            if (completedCases.size === CASES_DATA.length) {
+              try { confetti({ particleCount: 90, spread: 70 }); } catch (e) {}
+            }
+          }
+          storage.set('ba_completed_cases', Array.from(completedCases));
+          playBeep(750, 0.05);
+          renderCases();
+        });
+
+        // Practice with AI
+        const practiceBtn = div.querySelector('.practice-case-btn');
+        practiceBtn.addEventListener('click', () => {
+          switchView('chat');
+          const caseBtn = document.querySelector('[data-mode="cases"]');
+          if (caseBtn) caseBtn.click();
+          const p = `Давай разберем практический кейс: "${c.title}".\nУсловие: ${c.condition}\nЗадавай мне вопросы пошагово, как на собеседовании, проверяя мою логику.`;
+          chatInput.value = p;
+          sendMessageToAI(p);
+        });
+
+        casesContainer.appendChild(div);
+      });
+    }
+
+    // Cases status filter buttons
+    document.querySelectorAll('.cases-status-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cases-status-btn').forEach(b => {
+          b.classList.remove('active', 'bg-brand-600', 'text-white', 'border-brand-400');
+          b.classList.add('bg-slate-800', 'text-slate-300');
+        });
+        btn.classList.add('active', 'bg-brand-600', 'text-white', 'border-brand-400');
+        btn.classList.remove('bg-slate-800', 'text-slate-300');
+        currentCaseStatus = btn.dataset.status;
+        renderCases();
+        playBeep(450, 0.03);
+      });
+    });
+
+    // -------------------------------------------------------------
+    // FLASHCARDS & QUIZ ENGINE
+    // -------------------------------------------------------------
+    const FLASHCARDS = [
+      {
+        tag: 'Требования',
+        term: 'INVEST',
+        subtext: 'Критерии качества хорошей User Story',
+        answer: '<b>Independent</b> (Независимая), <b>Negotiable</b> (Обсуждаемая), <b>Valuable</b> (Ценная), <b>Estimable</b> (Оцениваемая), <b>Small</b> (Компактная, на 1 спринт), <b>Testable</b> (Тестируемая с критериями приемки).'
+      },
+      {
+        tag: 'Интеграции',
+        term: 'Идемпотентность',
+        subtext: 'Свойство операций при повторных вызовах',
+        answer: 'Свойство метода API приводить к одному и тому же состоянию системы при повторном выполнении с теми же параметрами. <b>Идемпотентны:</b> GET, PUT, DELETE, HEAD. <b>НЕ идемпотентны:</b> POST, PATCH.'
+      },
+      {
+        tag: 'Интеграции',
+        term: 'HTTP 204 No Content',
+        subtext: 'Когда используется этот код?',
+        answer: 'Сервер успешно обработал запрос, но в теле ответа ничего не возвращает. Часто используется в ответах на успешный <b>DELETE</b> или <b>PUT/PATCH</b>, когда клиенту не нужны обновленные данные.'
+      },
+      {
+        tag: 'Архитектура',
+        term: 'ACID в базах данных',
+        subtext: '4 требования к транзакционной системе',
+        answer: '<b>Atomicity</b> (Атомарность — все или ничего), <b>Consistency</b> (Согласованность данных), <b>Isolation</b> (Изолированность параллельных транзакций), <b>Durability</b> (Долговечность — сохранность после сбоя).'
+      },
+      {
+        tag: 'BPMN 2.0',
+        term: 'Interrupting vs Non-Interrupting Event',
+        subtext: 'Разница граничных событий в BPMN',
+        answer: '<b>Interrupting</b> (сплошная двойная линия) прерывает выполнение текущей задачи при наступлении события (таймаут, ошибка). <b>Non-Interrupting</b> (пунктир) запускает параллельную ветку, пока задача продолжает исполняться.'
+      },
+      {
+        tag: 'Agile',
+        term: 'DoR vs DoD',
+        subtext: 'Definition of Ready vs Done',
+        answer: '<b>DoR:</b> Чеклист готовности задачи к взятию в разработку (прописаны AC, макеты, API). <b>DoD:</b> Чеклист завершенности фичи для релиза (код написан, тесты зеленые, код-ревью пройдено, релиз в прод).'
+      },
+      {
+        tag: 'UML',
+        term: 'Sequence Diagram: alt vs opt',
+        subtext: 'Комбинированные фрагменты',
+        answer: '<b>alt</b> — это аналог if-else (выполняется ровно одна из альтернативных веток). <b>opt</b> — это аналог одиночного if (выполняется, только если условие истинно; ветки else нет).'
+      },
+      {
+        tag: 'Интеграции',
+        term: 'Webhook vs Polling',
+        subtext: 'Способы получения обновлений',
+        answer: '<b>Polling:</b> Клиент регулярно опрашивает сервер: "Есть новые данные?". Тратит трафик и ресурсы. <b>Webhook:</b> Сервер сам шлет HTTP POST запрос на URL клиента в момент, когда событие произошло (Event-driven).'
+      }
+    ];
+
+    let currentCardIndex = 0;
+    let cardFlipped = false;
+    let learnedCards = new Set(storage.get('ba_learned_cards', []));
+
+    const cardBox = document.getElementById('active-flashcard-box');
+    const cardInner = document.getElementById('flashcard-inner');
+    const cardTag = document.getElementById('card-tag');
+    const cardTerm = document.getElementById('card-term');
+    const cardSubtext = document.getElementById('card-subtext');
+    const cardAnswer = document.getElementById('card-answer');
+    const cardCounter = document.getElementById('flashcard-counter');
+    const learnedCountEl = document.getElementById('flashcard-learned-count');
+
+    function updateFlashcardUI() {
+      const card = FLASHCARDS[currentCardIndex];
+      cardTag.textContent = card.tag;
+      cardTerm.textContent = card.term;
+      cardSubtext.textContent = card.subtext;
+      cardAnswer.innerHTML = card.answer;
+      cardCounter.textContent = `Карточка ${currentCardIndex + 1} из ${FLASHCARDS.length}`;
+      learnedCountEl.textContent = `Изучено: ${learnedCards.size}`;
+
+      if (cardFlipped) {
+        cardInner.classList.remove('rotate-y-180');
+        cardFlipped = false;
+      }
+    }
+
+    cardBox.addEventListener('click', () => {
+      cardFlipped = !cardFlipped;
+      if (cardFlipped) {
+        cardInner.classList.add('rotate-y-180');
+      } else {
+        cardInner.classList.remove('rotate-y-180');
+      }
+      playBeep(650, 0.04);
+    });
+
+    document.getElementById('next-card-btn').addEventListener('click', () => {
+      currentCardIndex = (currentCardIndex + 1) % FLASHCARDS.length;
+      updateFlashcardUI();
+    });
+
+    document.getElementById('prev-card-btn').addEventListener('click', () => {
+      currentCardIndex = (currentCardIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+      updateFlashcardUI();
+    });
+
+    document.getElementById('mark-known-btn').addEventListener('click', () => {
+      learnedCards.add(currentCardIndex);
+      storage.set('ba_learned_cards', Array.from(learnedCards));
+      showToast('Отлично! Добавлено в изученные ✅', '🎉');
+      currentCardIndex = (currentCardIndex + 1) % FLASHCARDS.length;
+      updateFlashcardUI();
+    });
+
+    document.getElementById('mark-repeat-btn').addEventListener('click', () => {
+      learnedCards.delete(currentCardIndex);
+      storage.set('ba_learned_cards', Array.from(learnedCards));
+      currentCardIndex = (currentCardIndex + 1) % FLASHCARDS.length;
+      updateFlashcardUI();
+    });
+
+    document.getElementById('reset-flashcards-btn').addEventListener('click', () => {
+      learnedCards.clear();
+      storage.set('ba_learned_cards', []);
+      showToast('Прогресс карточек сброшен');
+      updateFlashcardUI();
+    });
+
+    // -------------------------------------------------------------
+    // QUIZ LOGIC
+    // -------------------------------------------------------------
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'Какой из перечисленных HTTP-методов по спецификации RFC 7231 НЕ является идемпотентным?',
+        options: [
+          'GET',
+          'PUT',
+          'POST',
+          'DELETE'
+        ],
+        correct: 2,
+        explanation: 'POST создает новый ресурс при каждом вызове (3 одинаковых POST-запроса создадут 3 объекта), поэтому он не идемпотентен. PUT, DELETE и GET идемпотентны.'
+      },
+      {
+        q: 'Что обозначает буква "I" в критериях оценки хорошей пользовательской истории INVEST?',
+        options: [
+          'Incremental (Инкрементальная)',
+          'Independent (Независимая)',
+          'Important (Важная)',
+          'Iterative (Итеративная)'
+        ],
+        correct: 1,
+        explanation: 'I означает Independent (Независимая). История должна быть максимально отвязана от других историй для гибкости планирования.'
+      },
+      {
+        q: 'Какой код HTTP должен вернуть сервер, если клиент прислал синтаксически корректный JSON, но указал возраст "-5 лет" (нарушение бизнес-логики)?',
+        options: [
+          '400 Bad Request',
+          '422 Unprocessable Entity',
+          '500 Internal Server Error',
+          '403 Forbidden'
+        ],
+        correct: 1,
+        explanation: '422 Unprocessable Entity идеально подходит для семантических ошибок и нарушения бизнес-правил, когда синтаксис JSON безупречен.'
+      },
+      {
+        q: 'В чем ключевое отличие условия WHERE от HAVING в SQL-запросах?',
+        options: [
+          'WHERE работает только с числами, а HAVING со строками',
+          'WHERE фильтрует строки ДО группировки, а HAVING фильтрует результаты ПОСЛЕ агрегации GROUP BY',
+          'HAVING применяется только во вложенных подзапросах',
+          'Разницы нет, это полные синонимы'
+        ],
+        correct: 1,
+        explanation: 'WHERE отсекает строки до группировки. HAVING применяется к результатам агрегатных функций (SUM, COUNT, AVG) после GROUP BY.'
+      },
+      {
+        q: 'Какой шлюз в BPMN 2.0 изображается в виде ромба с плюсиком внутри?',
+        options: [
+          'Эксклюзивный (Exclusive / XOR)',
+          'Инклюзивный (Inclusive / OR)',
+          'Параллельный (Parallel / AND)',
+          'Основанный на событиях (Event-based)'
+        ],
+        correct: 2,
+        explanation: 'Параллельный шлюз (Parallel / AND) обозначается плюсиком. Он запускает параллельные ветки без условий.'
+      }
+    ];
+
+    let quizCurrentIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    const quizProgressText = document.getElementById('quiz-progress-text');
+    const quizQuestionTitle = document.getElementById('quiz-question-title');
+    const quizOptionsContainer = document.getElementById('quiz-options-container');
+    const quizScoreBadge = document.getElementById('quiz-score-badge');
+    const quizExplanationBox = document.getElementById('quiz-explanation-box');
+    const quizResultTitle = document.getElementById('quiz-result-title');
+    const quizExplanationText = document.getElementById('quiz-explanation-text');
+    const quizNextBtn = document.getElementById('quiz-next-btn');
+    const quizFinalCard = document.getElementById('quiz-final-card');
+
+    function renderQuizQuestion() {
+      const q = QUIZ_QUESTIONS[quizCurrentIdx];
+      quizAnswered = false;
+      quizProgressText.textContent = `Вопрос ${quizCurrentIdx + 1} из ${QUIZ_QUESTIONS.length}`;
+      quizQuestionTitle.textContent = q.q;
+      quizScoreBadge.textContent = `Баллы: ${quizScore}`;
+      quizExplanationBox.classList.add('hidden');
+      quizNextBtn.classList.add('hidden');
+      quizOptionsContainer.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-brand-500/60 text-slate-200 text-sm font-medium transition flex items-center justify-between';
+        btn.innerHTML = `
+          <span>${opt}</span>
+          <span class="w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-xs text-slate-500">${String.fromCharCode(65 + idx)}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+
+          const isCorrect = (idx === q.correct);
+          if (isCorrect) {
+            quizScore++;
+            quizScoreBadge.textContent = `Баллы: ${quizScore}`;
+            btn.classList.remove('bg-slate-950', 'border-slate-800');
+            btn.classList.add('bg-emerald-950/60', 'border-emerald-500', 'text-emerald-200');
+            quizResultTitle.textContent = 'Верно! 🎉';
+            quizResultTitle.className = 'font-bold text-emerald-400 mb-1';
+            playBeep(800, 0.08);
+          } else {
+            btn.classList.remove('bg-slate-950', 'border-slate-800');
+            btn.classList.add('bg-rose-950/60', 'border-rose-500', 'text-rose-200');
+            quizResultTitle.textContent = 'Ошибка ❌';
+            quizResultTitle.className = 'font-bold text-rose-400 mb-1';
+            playBeep(300, 0.1);
+
+            // Highlight the correct option
+            const correctBtn = quizOptionsContainer.children[q.correct];
+            if (correctBtn) {
+              correctBtn.classList.remove('bg-slate-950', 'border-slate-800');
+              correctBtn.classList.add('bg-emerald-950/40', 'border-emerald-500/60');
+            }
+          }
+
+          quizExplanationText.textContent = q.explanation;
+          quizExplanationBox.classList.remove('hidden');
+          quizNextBtn.classList.remove('hidden');
+        });
+
+        quizOptionsContainer.appendChild(btn);
+      });
+    }
+
+    quizNextBtn.addEventListener('click', () => {
+      quizCurrentIdx++;
+      if (quizCurrentIdx < QUIZ_QUESTIONS.length) {
+        renderQuizQuestion();
+      } else {
+        // Show Final Score
+        document.getElementById('container-quiz').querySelector('.bg-slate-900').classList.add('hidden');
+        quizFinalCard.classList.remove('hidden');
+        const pct = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+        document.getElementById('quiz-final-summary').textContent = `Ты ответила правильно на ${quizScore} из ${QUIZ_QUESTIONS.length} вопросов.`;
+        document.getElementById('quiz-final-percentage').textContent = `${pct}%`;
+
+        let verdict = 'Отличная база! Подтяни некоторые технические нюансы.';
+        if (pct >= 80) {
+          verdict = 'Потрясающий результат! Ты полностью готова к Middle BA интервью! 🚀';
+          try {
+            confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+          } catch (e) {}
+        } else if (pct < 50) {
+          verdict = 'Рекомендуем повторить теорию в Базе знаний и пообщаться с ИИ-коучем.';
+        }
+        document.getElementById('quiz-verdict').textContent = verdict;
+      }
+    });
+
+    document.getElementById('quiz-restart-btn').addEventListener('click', () => {
+      quizCurrentIdx = 0;
+      quizScore = 0;
+      quizFinalCard.classList.add('hidden');
+      document.getElementById('container-quiz').querySelector('.bg-slate-900').classList.remove('hidden');
+      renderQuizQuestion();
+    });
+
+    // Subtabs switcher (Flashcards vs Quiz)
+    const subtabFlashcardsBtn = document.getElementById('subtab-flashcards-btn');
+    const subtabQuizBtn = document.getElementById('subtab-quiz-btn');
+    const containerFlashcards = document.getElementById('container-flashcards');
+    const containerQuiz = document.getElementById('container-quiz');
+
+    subtabFlashcardsBtn.addEventListener('click', () => {
+      subtabFlashcardsBtn.classList.add('bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-600/30');
+      subtabFlashcardsBtn.classList.remove('bg-slate-800', 'text-slate-300');
+      subtabQuizBtn.classList.remove('bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-600/30');
+      subtabQuizBtn.classList.add('bg-slate-800', 'text-slate-300');
+
+      containerFlashcards.classList.remove('hidden');
+      containerQuiz.classList.add('hidden');
+    });
+
+    subtabQuizBtn.addEventListener('click', () => {
+      subtabQuizBtn.classList.add('bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-600/30');
+      subtabQuizBtn.classList.remove('bg-slate-800', 'text-slate-300');
+      subtabFlashcardsBtn.classList.remove('bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-600/30');
+      subtabFlashcardsBtn.classList.add('bg-slate-800', 'text-slate-300');
+
+      containerQuiz.classList.remove('hidden');
+      containerFlashcards.classList.add('hidden');
+      renderQuizQuestion();
+    });
+
+    // -------------------------------------------------------------
+    // CHEAT SHEETS & TEMPLATES DATA
+    // -------------------------------------------------------------
+    const CHEATS_DATA = {
+      'us-template': {
+        title: 'Шаблон User Story + Критерии приемки (Gherkin / Given-When-Then)',
+        content: `
+### 1. Формула User Story:
+\`\`\`text
+Как [роль пользователя],
+Я хочу [действие / функционал],
+Чтобы [измеримая бизнес-ценность / выгода].
+\`\`\`
+
+### 2. Шаблон Acceptance Criteria (Gherkin syntax):
+\`\`\`gherkin
+Сценарий 1: Успешная оплата сохраненной картой (Позитивный / Happy Path)
+  Дано (Given) пользователь авторизован в приложении
+    И у пользователя есть сохраненная банковская карта с достаточным балансом
+    И в корзине находится минимум 1 товар в наличии
+  Когда (When) пользователь нажимает кнопку "Оплатить заказ"
+  Тогда (Then) система отправляет запрос на списание в банк-эквайер
+    И получает подтверждение успешной транзакции (код 200)
+    И переводит заказ в статус "Оплачен"
+    И отображает экран успешной оплаты с номером заказа и чеком
+    И отправляет push-уведомление пользователю
+
+Сценарий 2: Недостаточно средств на карте (Негативный кейс)
+  Дано пользователь нажимает "Оплатить заказ"
+  Когда эквайер возвращает ошибку с кодом 402 (Insufficient Funds)
+  Тогда заказ остается в статусе "Ожидает оплаты"
+    И пользователю отображается понятное сообщение: "Недостаточно средств. Пополните карту или выберите другой способ оплаты"
+    И кнопка "Повторить оплату" активна
+\`\`\`
+
+### 3. Чек-лист проверки истории по INVEST:
+- [ ] **I** — Историю можно выкатить отдельно от других?
+- [ ] **N** — Детали реализации можно обсудить с командой?
+- [ ] **V** — Понятна ли ценность для бизнеса?
+- [ ] **E** — Разработчики могут ее оценить?
+- [ ] **S** — Поместится ли она в рамки одного спринта?
+- [ ] **T** — Описаны ли тест-кейсы для QA?
+        `
+      },
+      'use-case': {
+        title: 'Структура спецификации Use Case (Прецедента использования)',
+        content: `
+### Паспорт Use Case:
+- **ID:** UC-042
+- **Название:** Оформление заказа и выбор способа доставки
+- **Основной актор:** Авторизованный покупатель
+- **Второстепенные акторы:** Платежный шлюз, Служба доставки (API СДЭК), CRM
+- **Предусловия:** Пользователь имеет товары в корзине на сумму выше минимальной.
+- **Постусловия (Success Guarantee):** Заказ создан в БД, статус "Новый", зарезервированы товары на складе.
+
+### Основной сценарий (Main Success Scenario / Happy Path):
+1. Пользователь переходит на экран чекаута.
+2. Система валидирует доступность товаров на складе и выводит список доступных ПВЗ на карте.
+3. Пользователь выбирает ПВЗ и способ оплаты (СБП).
+4. Пользователь нажимает "Подтвердить заказ".
+5. Система генерирует QR-код СБП и ожидает оплату.
+6. Банк подтверждает транзакцию через webhook.
+7. Система резервирует товар и отправляет уведомление покупателю.
+
+### Альтернативные сценарии & Исключения:
+- **3a. В выбранном регионе нет доступных ПВЗ:** Система предлагает доставку курьером.
+- **5a. Товар раскупили во время оформления чекаута:** Система выводит алерт, пересчитывает корзину и просит подтвердить заказ без отсутствующей позиции.
+- **6a. Таймаут ответа банка (более 60 сек):** Система сохраняет заказ в статусе "Ожидает подтверждения банка" и запускает опрос статуса по таймеру.
+        `
+      },
+      'http-codes': {
+        title: 'Шпаргалка: Коды статусов HTTP и методы REST API',
+        content: `
+### Таблица методов:
+| Метод | Назначение | Идемпотентен? | Безопасен (Safe)? |
+|---|---|---|---|
+| **GET** | Чтение ресурса | Да | Да |
+| **POST** | Создание нового ресурса | **НЕТ** | Нет |
+| **PUT** | Полная замена ресурса | Да | Нет |
+| **PATCH** | Частичное обновление | Обычно НЕТ | Нет |
+| **DELETE** | Удаление ресурса | Да | Нет |
+
+### Ключевые статус-коды для аналитика:
+- **200 OK** — Успешный запрос с телом ответа.
+- **201 Created** — Ресурс успешно создан (в заголовке Location ссылка на него).
+- **204 No Content** — Успешно, но тела ответа нет (часто на DELETE).
+- **400 Bad Request** — Ошибка в синтаксисе запроса / невалидный JSON.
+- **401 Unauthorized** — Нет токена авторизации (не залогинен).
+- **403 Forbidden** — Залогинен, но нет прав на операцию.
+- **404 Not Found** — Объект по указанному ID не найден.
+- **409 Conflict** — Конфликт (дубликат уникального email, конфликт версий).
+- **422 Unprocessable Entity** — Ошибка бизнес-логики (семантическая валидация).
+- **500 Internal Server Error** — Падение бекенда.
+- **502 Bad Gateway** — Шлюз получил невалидный ответ от сервиса.
+- **504 Gateway Timeout** — Таймаут ответа сервиса на шлюзе.
+        `
+      },
+      'bpmn-guide': {
+        title: 'Краткий справочник по нотации BPMN 2.0',
+        content: `
+### 1. Дорожки и пулы (Pools & Lanes):
+- **Пул (Pool):** Представляет участника процесса или организацию (например, "Клиент", "Компания"). Сообщения между пулами передаются **потоками сообщений (Message Flow, пунктирная стрелка)**.
+- **Дорожка (Lane):** Роль или отдел внутри одного пула (например, "Менеджер продаж", "Бухгалтерия"). Между дорожками идет **поток управления (Sequence Flow, сплошная линия)**.
+
+### 2. События (Events):
+- **Стартовое (Start):** Тонкий одинарный контур.
+- **Промежуточное (Intermediate):** Двойной тонкий контур (Таймер, Сообщение, Сигнал).
+- **Конечное (End):** Жирный одинарный контур.
+
+### 3. Шлюзы (Gateways):
+- **XOR (крестик / пустой):** Выбирается ровно одна ветка.
+- **AND (плюсик):** Все ветки идут параллельно.
+- **OR (кружок):** Активируются все ветки, где условие верно.
+- **Event-based (шестеренка):** Ждет первого наступившего события.
+        `
+      },
+      'sql-cheat': {
+        title: 'SQL-шпаргалка для бизнес-аналитика',
+        content: `
+### 1. Порядок выполнения SQL-запроса движком СУБД:
+1. \`FROM\` & \`JOIN\`
+2. \`WHERE\`
+3. \`GROUP BY\`
+4. \`HAVING\`
+5. \`SELECT\`
+6. \`DISTINCT\`
+7. \`ORDER BY\`
+8. \`LIMIT / OFFSET\`
+
+### 2. Оконные функции (Window Functions):
+\`\`\`sql
+-- Нумерация заказов каждого клиента от самого свежего к старым:
+SELECT order_id, user_id, order_date,
+       ROW_NUMBER() OVER(PARTITION BY user_id ORDER BY order_date DESC) as order_num
+FROM orders;
+\`\`\`
+
+### 3. Обработка NULL:
+- \`COALESCE(phone, email, 'Нет контактов')\` — возвращает первое не-NULL значение.
+        `
+      }
+    };
+
+    const cheatContentArea = document.getElementById('cheat-content-area');
+    function renderCheat(key) {
+      const data = CHEATS_DATA[key];
+      if (!data) return;
+      cheatContentArea.innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <h3 class="text-lg font-bold text-white">${data.title}</h3>
+          <button id="copy-cheat-btn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-medium flex items-center gap-1 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+            <span>Скопировать шаблон</span>
+          </button>
+        </div>
+        <div class="prose prose-invert max-w-none text-slate-300 text-sm leading-relaxed">
+          ${renderMarkdown(data.content)}
+        </div>
+      `;
+
+      document.getElementById('copy-cheat-btn').addEventListener('click', () => {
+        fallbackCopyText(data.content);
+        showToast('Текст шаблона скопирован! 📋', '✅');
+      });
+    }
+
+    document.querySelectorAll('.cheat-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cheat-tab-btn').forEach(b => {
+          b.classList.remove('active', 'bg-brand-600', 'text-white', 'border-brand-400');
+          b.classList.add('bg-slate-800', 'text-slate-300');
+        });
+        btn.classList.add('active', 'bg-brand-600', 'text-white', 'border-brand-400');
+        btn.classList.remove('bg-slate-800', 'text-slate-300');
+        renderCheat(btn.dataset.cheat);
+        playBeep(450, 0.03);
+      });
+    });
+
+    // -------------------------------------------------------------
+    // SETTINGS MODAL
+    // -------------------------------------------------------------
+    const settingsModal = document.getElementById('settings-modal');
+    const openSettingsBtn = document.getElementById('open-settings-btn');
+    const closeSettingsBtn = document.getElementById('close-settings-btn');
+    const saveSettingsBtn = document.getElementById('save-settings-btn');
+    const testConnBtn = document.getElementById('test-connection-btn');
+    const testConnStatus = document.getElementById('test-connection-status');
+
+    const inputBaseUrl = document.getElementById('setting-base-url');
+    const inputApiKey = document.getElementById('setting-api-key');
+    const inputModel = document.getElementById('setting-model');
+    const headerModelBadge = document.getElementById('header-model-badge');
+
+    openSettingsBtn.addEventListener('click', () => {
+      inputBaseUrl.value = config.baseUrl;
+      inputApiKey.value = config.apiKey;
+      inputModel.value = config.model;
+      testConnStatus.classList.add('hidden');
+      settingsModal.classList.remove('hidden');
+      playBeep(500, 0.04);
+    });
+
+    closeSettingsBtn.addEventListener('click', () => {
+      settingsModal.classList.add('hidden');
+    });
+
+    saveSettingsBtn.addEventListener('click', () => {
+      config.baseUrl = inputBaseUrl.value.trim() || 'https://plusvibeapi.ru/v1';
+      config.apiKey = inputApiKey.value.trim();
+      config.model = inputModel.value.trim() || 'deepseek-v4-flash-0731:free';
+
+      storage.set('ba_api_base_url', config.baseUrl);
+      storage.set('ba_api_key', config.apiKey);
+      storage.set('ba_model', config.model);
+
+      headerModelBadge.textContent = config.model;
+      settingsModal.classList.add('hidden');
+      showToast('Настройки API сохранены! ✅', '⚙️');
+      playBeep(650, 0.06);
+    });
+
+    testConnBtn.addEventListener('click', async () => {
+      testConnStatus.classList.remove('hidden', 'bg-rose-950/60', 'text-rose-300', 'bg-emerald-950/60', 'text-emerald-300');
+      testConnStatus.classList.add('bg-slate-950', 'text-slate-300');
+      testConnStatus.textContent = 'Проверка соединения с моделью...';
+
+      try {
+        const cleanUrl = inputBaseUrl.value.trim().replace(/\/+$/, '');
+        const res = await fetch(`${cleanUrl}/chat/completions`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${inputApiKey.value.trim()}`
+          },
+          body: JSON.stringify({
+            model: inputModel.value.trim(),
+            messages: [{ role: 'user', content: 'Ping! Ответь одним словом OK' }],
+            max_tokens: 10
+          })
+        });
+
+        if (!res.ok) {
+          const err = await res.text();
+          throw new Error(`Статус ${res.status}: ${err}`);
+        }
+
+        const data = await res.json();
+        const reply = data.choices?.[0]?.message?.content || 'OK';
+
+        testConnStatus.classList.remove('bg-slate-950', 'text-slate-300');
+        testConnStatus.classList.add('bg-emerald-950/60', 'text-emerald-300', 'border', 'border-emerald-500/40');
+        testConnStatus.textContent = `Успешно! Ответ модели: "${reply.trim()}"`;
+        playBeep(850, 0.08);
+      } catch (err) {
+        testConnStatus.classList.remove('bg-slate-950', 'text-slate-300');
+        testConnStatus.classList.add('bg-rose-950/60', 'text-rose-300', 'border', 'border-rose-500/40');
+        testConnStatus.textContent = `Ошибка подключения: ${err.message}`;
+        playBeep(300, 0.1);
+      }
+    });
+
+    // Close modal on outside click
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) {
+        settingsModal.classList.add('hidden');
+      }
+    });
+
+    // INITIALIZATION ON LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      renderKBQuestions('all', '');
+      renderCases();
+      updateFlashcardUI();
+      renderCheat('us-template');
+      headerModelBadge.textContent = config.model;
+    });
+
+  </script>
+</body>
+</html>
