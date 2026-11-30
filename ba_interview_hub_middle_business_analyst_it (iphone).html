@@ -7,13 +7,16 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="BA Prep">
   <meta name="theme-color" content="#020617">
+  <link rel="manifest" href="manifest-iphone.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <title>BA Interview Hub | Подготовка к Middle Business Analyst в IT</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Tailwind CSS (локальная копия — чтобы страница работала без интернета) -->
+  <script src="vendor/tailwind-3.4.17.js"></script>
   <!-- Marked.js for Markdown in AI Chat -->
-  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.1/marked.min.js"></script>
+  <script src="vendor/marked-12.0.1.min.js"></script>
   <!-- Canvas Confetti -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <script src="vendor/confetti-1.9.2.min.js"></script>
   <script>
     if (!window.tailwind) document.documentElement.classList.add('hub-no-tailwind');
     else tailwind.config = {
@@ -39,8 +42,9 @@
       }
     }
   </script>
+  <!-- Шрифты Inter и JetBrains Mono (локальные копии) -->
+  <link rel="stylesheet" href="fonts/inter-mono.css">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
@@ -2441,5 +2445,22 @@ FROM orders;
     });
 
   </script>
+<script>
+/* Регистрируем service worker: он кеширует сайт и отдаёт его без интернета. */
+(function(){
+  if(!('serviceWorker' in navigator)) return;
+  if(location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+  let hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if(hadController){ hadController = false; location.reload(); }
+  });
+  window.addEventListener('load', async () => {
+    try{
+      const reg = await navigator.serviceWorker.register('sw.js');
+      reg.update().catch(()=>{});
+    }catch(e){ console.warn('Service worker не зарегистрирован:', e); }
+  });
+})();
+</script>
 </body>
 </html>
