@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "BA Prep — тренажёр для бизнес-аналитика",
+  "short_name": "BA Prep",
+  "description": "114 вопросов с ответами, план подготовки и отслеживание прогресса. Работает без интернета.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "background_color": "#f3f4f7",
+  "theme_color": "#f3f4f7",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Банк вопросов", "short_name": "Вопросы", "url": "./#bank", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Легенда", "short_name": "Легенда", "url": "./#legend", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
